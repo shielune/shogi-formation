@@ -7,13 +7,15 @@
   "types": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./techniques": "./src/techniques/index.ts",
     "./wasm": "./src/wasm/index.ts"
   },
   "files": ["src", "data"],
   "scripts": {
     "test": "bun test",
     "typecheck": "tsc --noEmit",
-    "generate": "bun run scripts/generate-definitions.ts",
+    "generate": "bun run scripts/generate-definitions.ts && bun run scripts/generate-techniques.ts",
+    "generate:techniques": "bun run scripts/generate-techniques.ts",
     "build:wasm": "bun run scripts/build-wasm.ts"
   },
   "repository": {

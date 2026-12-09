@@ -127,3 +127,4 @@ export type {
   DefinitionFinishCapture,
   DefinitionFinishMove,
 } from './definition.ts'
+export * from './techniques/index.ts'

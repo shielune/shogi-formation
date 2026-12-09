@@ -1,0 +1,1276 @@
+[
+  {
+    "id": "technique.keitou-zeme",
+    "kind": "technique",
+    "name": "桂頭攻め",
+    "aliases": [],
+    "expression": "piece(PAWN) AND (dropped() OR moved()) AND piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, KNIGHT)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.keitou-no-fu",
+    "kind": "technique",
+    "name": "桂頭の歩",
+    "aliases": [],
+    "expression": "piece(PAWN) AND dropped() AND piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, KNIGHT)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.awase-no-fu",
+    "kind": "technique",
+    "name": "合わせの歩",
+    "aliases": [],
+    "expression": "piece(PAWN) AND dropped() AND piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, PAWN)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.keitou-no-kei",
+    "kind": "technique",
+    "name": "桂頭の桂",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND dropped() AND piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, KNIGHT)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.futou-no-kei",
+    "kind": "technique",
+    "name": "歩頭の桂",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND dropped() AND piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, PAWN)",
+    "relation": null,
+    "enabled": true,
+    "revision": 2
+  },
+  {
+    "id": "technique.kintou-no-kei",
+    "kind": "technique",
+    "name": "金頭の桂",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, GOLD)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.atama-kin",
+    "kind": "technique",
+    "name": "頭金",
+    "aliases": [],
+    "expression": "piece(GOLD) AND piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, KING)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.atama-gin",
+    "kind": "technique",
+    "name": "頭銀",
+    "aliases": [],
+    "expression": "piece(SILVER) AND NOT promoted() AND piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, KING)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kaku-koukan",
+    "kind": "technique",
+    "name": "角交換",
+    "aliases": [],
+    "expression": "(piece(BISHOP) OR piece(HORSE)) AND (captured(BISHOP) OR captured(HORSE))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kaku-niwa-hisha",
+    "kind": "technique",
+    "name": "角には飛車",
+    "aliases": [],
+    "expression": "(piece(ROOK) OR piece(DRAGON)) AND captured(BISHOP)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hisha-niwa-kaku",
+    "kind": "technique",
+    "name": "飛車には角",
+    "aliases": [],
+    "expression": "(piece(BISHOP) OR piece(HORSE)) AND captured(ROOK)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hisha-niwa-hisha",
+    "kind": "technique",
+    "name": "飛車には飛車",
+    "aliases": [],
+    "expression": "(piece(ROOK) OR piece(DRAGON)) AND captured(ROOK)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.uma-niwa-kaku",
+    "kind": "technique",
+    "name": "馬には角",
+    "aliases": [],
+    "expression": "(piece(BISHOP) OR piece(HORSE)) AND captured(HORSE)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.uma-niwa-hisha",
+    "kind": "technique",
+    "name": "馬には飛車",
+    "aliases": [],
+    "expression": "(piece(ROOK) OR piece(DRAGON)) AND captured(HORSE)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.ryu-niwa-kaku",
+    "kind": "technique",
+    "name": "龍には角",
+    "aliases": [],
+    "expression": "(piece(BISHOP) OR piece(HORSE)) AND captured(DRAGON)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.ryu-niwa-hisha",
+    "kind": "technique",
+    "name": "龍には飛車",
+    "aliases": [],
+    "expression": "(piece(ROOK) OR piece(DRAGON)) AND captured(DRAGON)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.gyaku-oute",
+    "kind": "technique",
+    "name": "逆王手",
+    "aliases": [],
+    "expression": "checked(BEFORE, SELF) AND checked(AFTER, ENEMY)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kaku-ai",
+    "kind": "technique",
+    "name": "角合い",
+    "aliases": [],
+    "expression": "piece(BISHOP) AND dropped() AND checked(BEFORE, SELF)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.mamushi-no-tokin",
+    "kind": "technique",
+    "name": "マムシのと金",
+    "aliases": [],
+    "expression": "piece(PROM_PAWN) AND moved() AND (captured(GOLD) OR captured(SILVER))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.kei-no-oute-aigoma-kikazu",
+    "kind": "proverb",
+    "name": "桂の王手は合駒きかず",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND NOT promoted() AND checked(AFTER, ENEMY)",
+    "relation": "state",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.kei-no-takatobi-fu-no-ejiki",
+    "kind": "proverb",
+    "name": "桂の高跳び歩の餌食",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND moved() AND NOT promoted() AND piece_at(AFTER, FRONT_OF_MOVE, ENEMY, PAWN)",
+    "relation": "violates",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.tataki-no-fu",
+    "kind": "technique",
+    "name": "たたきの歩",
+    "aliases": [
+      "叩きの歩"
+    ],
+    "expression": "piece(PAWN) AND dropped() AND piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, ANY) AND NOT piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, PAWN) AND attacks(AFTER, FRONT_OF_MOVE, MOVE_TO) AND see_gain_ge(AFTER, MOVE_TO, ENEMY, PAWN)",
+    "relation": null,
+    "enabled": true,
+    "revision": 5
+  },
+  {
+    "id": "technique.tare-fu",
+    "kind": "technique",
+    "name": "垂れ歩",
+    "aliases": [],
+    "expression": "piece(PAWN) AND dropped() AND zone(FRONT_OF_MOVE, ENEMY_CAMP) AND vacant(BEFORE, FRONT_OF_MOVE) AND see_non_negative(AFTER, MOVE_TO, SELF)",
+    "relation": null,
+    "enabled": true,
+    "revision": 2
+  },
+  {
+    "id": "technique.soko-fu",
+    "kind": "technique",
+    "name": "底歩",
+    "aliases": [],
+    "expression": "piece(PAWN) AND dropped() AND on_rank(MOVE_TO, 9)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kinsoko-no-fu",
+    "kind": "technique",
+    "name": "金底の歩",
+    "aliases": [],
+    "expression": "piece(PAWN) AND dropped() AND on_rank(MOVE_TO, 9) AND piece_at(BEFORE, FRONT_OF_MOVE, SELF, GOLD)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kinsoko-no-kyou",
+    "kind": "technique",
+    "name": "金底の香",
+    "aliases": [],
+    "expression": "piece(LANCE) AND dropped() AND on_rank(MOVE_TO, 9) AND piece_at(BEFORE, FRONT_OF_MOVE, SELF, GOLD)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.gedan-no-kyou",
+    "kind": "technique",
+    "name": "下段の香",
+    "aliases": [],
+    "expression": "piece(LANCE) AND dropped() AND on_rank(MOVE_TO, 9)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.sokofu-ni-kyou",
+    "kind": "technique",
+    "name": "底歩に香",
+    "aliases": [],
+    "expression": "piece(LANCE) AND dropped() AND zone(MOVE_TO, SELF_CAMP) AND piece_at(BEFORE, BOTTOM_OF_MOVE, SELF, PAWN)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hikae-no-fu",
+    "kind": "technique",
+    "name": "控えの歩",
+    "aliases": [],
+    "expression": "piece(PAWN) AND dropped() AND vacant(BEFORE, FRONT_OF_MOVE) AND piece_at(BEFORE, FRONT2_OF_MOVE, ENEMY, PAWN)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.tsukisute",
+    "kind": "technique",
+    "name": "突き捨て",
+    "aliases": [],
+    "expression": "piece(PAWN) AND moved() AND NOT captured(ANY) AND piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, PAWN)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.tsukichigai-no-fu",
+    "kind": "technique",
+    "name": "突き違いの歩",
+    "aliases": [],
+    "expression": "piece(PAWN) AND moved() AND captured(PAWN) AND NOT same_file(MOVE_FROM, MOVE_TO)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.fugire",
+    "kind": "technique",
+    "name": "歩切れ",
+    "aliases": [],
+    "expression": "piece(PAWN) AND dropped() AND hand_ge(BEFORE, SELF, PAWN, 1) AND NOT hand_ge(AFTER, SELF, PAWN, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.ginbasami",
+    "kind": "technique",
+    "name": "銀ばさみ",
+    "aliases": [],
+    "expression": "piece(PAWN) AND NOT promoted() AND piece_at(AFTER, FRONT_OF_MOVE, ENEMY, SILVER) AND piece_at(AFTER, FRONT_LEFT_OF_MOVE, SELF, PAWN) AND piece_at(AFTER, FRONT_RIGHT_OF_MOVE, SELF, PAWN) AND NOT attacks_piece(AFTER, FRONT_OF_MOVE, SELF, NON_PAWN) AND trapped_piece(AFTER, FRONT_OF_MOVE, PAWN)",
+    "relation": null,
+    "enabled": true,
+    "revision": 4
+  },
+  {
+    "id": "technique.keitou-no-gyoku",
+    "kind": "technique",
+    "name": "桂頭の玉",
+    "aliases": [],
+    "expression": "piece(KING) AND moved() AND piece_at(AFTER, FRONT2_OF_MOVE, SELF, KNIGHT)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.tsugi-kei",
+    "kind": "technique",
+    "name": "継ぎ桂",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND piece_at(BEFORE, FRONT2_OF_MOVE, SELF, KNIGHT)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kyuusho-no-kei",
+    "kind": "technique",
+    "name": "急所の桂",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND king_within(BEFORE, 2)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kei-narazu",
+    "kind": "technique",
+    "name": "桂不成",
+    "aliases": [
+      "不成の桂",
+      "不成りの桂"
+    ],
+    "expression": "piece(KNIGHT) AND moved() AND NOT promoted() AND (zone(MOVE_FROM, ENEMY_CAMP) OR zone(MOVE_TO, ENEMY_CAMP))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kyou-narazu",
+    "kind": "technique",
+    "name": "香不成",
+    "aliases": [
+      "不成の香",
+      "不成りの香"
+    ],
+    "expression": "piece(LANCE) AND moved() AND NOT promoted() AND (zone(MOVE_FROM, ENEMY_CAMP) OR zone(MOVE_TO, ENEMY_CAMP))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hanechigai-no-kei",
+    "kind": "technique",
+    "name": "跳ね違いの桂",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND moved() AND ((on_file(MOVE_FROM, 2) AND on_file(MOVE_TO, 3)) OR (on_file(MOVE_FROM, 8) AND on_file(MOVE_TO, 7)))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.sankei-kaijin",
+    "kind": "technique",
+    "name": "三桂懐刃",
+    "aliases": [],
+    "expression": "piece(KNIGHT_LIKE) AND board_count_ge(AFTER, SELF, KNIGHT_LIKE, 3)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hara-kin",
+    "kind": "technique",
+    "name": "腹金",
+    "aliases": [],
+    "expression": "piece(GOLD) AND king_offset(BEFORE, 1, 0)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hara-gin",
+    "kind": "technique",
+    "name": "腹銀",
+    "aliases": [],
+    "expression": "piece(SILVER) AND NOT promoted() AND king_offset(BEFORE, 1, 0)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.shiri-kin",
+    "kind": "technique",
+    "name": "尻金",
+    "aliases": [],
+    "expression": "piece(GOLD) AND king_offset(BEFORE, 0, -1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.shiri-gin",
+    "kind": "technique",
+    "name": "尻銀",
+    "aliases": [],
+    "expression": "piece(SILVER) AND NOT promoted() AND king_offset(BEFORE, 0, -1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kata-kin",
+    "kind": "technique",
+    "name": "肩金",
+    "aliases": [],
+    "expression": "piece(GOLD) AND king_offset(BEFORE, 1, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kata-gin",
+    "kind": "technique",
+    "name": "肩銀",
+    "aliases": [],
+    "expression": "piece(SILVER) AND NOT promoted() AND king_offset(BEFORE, 1, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.suso-kin",
+    "kind": "technique",
+    "name": "裾金",
+    "aliases": [],
+    "expression": "piece(GOLD) AND king_offset(BEFORE, 1, -1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.suso-gin",
+    "kind": "technique",
+    "name": "裾銀",
+    "aliases": [],
+    "expression": "piece(SILVER) AND NOT promoted() AND king_offset(BEFORE, 1, -1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kobin-zeme",
+    "kind": "technique",
+    "name": "こびん攻め",
+    "aliases": [],
+    "expression": "king_offset(BEFORE, 1, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.gyokutou-sen",
+    "kind": "technique",
+    "name": "玉頭戦",
+    "aliases": [],
+    "expression": "NOT piece(KING) AND king_within(AFTER, 2)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.setchin-zume",
+    "kind": "technique",
+    "name": "雪隠詰め",
+    "aliases": [],
+    "expression": "checked(AFTER, ENEMY) AND (on_file(ENEMY_KING, 1) OR on_file(ENEMY_KING, 9)) AND (on_rank(ENEMY_KING, 1) OR on_rank(ENEMY_KING, 9))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.miyako-zume",
+    "kind": "technique",
+    "name": "都詰め",
+    "aliases": [],
+    "expression": "checked(AFTER, ENEMY) AND on_file(ENEMY_KING, 5) AND on_rank(ENEMY_KING, 5)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hashi-gyoku",
+    "kind": "technique",
+    "name": "端玉",
+    "aliases": [],
+    "expression": "piece(KING) AND (on_file(MOVE_TO, 1) OR on_file(MOVE_TO, 9))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.chuudan-gyoku",
+    "kind": "technique",
+    "name": "中段玉",
+    "aliases": [],
+    "expression": "piece(KING) AND on_rank(MOVE_TO, 5)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.nyuu-gyoku",
+    "kind": "technique",
+    "name": "入玉",
+    "aliases": [],
+    "expression": "piece(KING) AND zone(MOVE_TO, ENEMY_CAMP) AND NOT zone(MOVE_FROM, ENEMY_CAMP)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.uki-bisha",
+    "kind": "technique",
+    "name": "浮き飛車",
+    "aliases": [],
+    "expression": "piece(ROOK) AND moved() AND NOT promoted() AND NOT captured(ANY) AND on_rank(MOVE_TO, 6) AND NOT on_rank(MOVE_FROM, 6)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.mamori-no-uma",
+    "kind": "technique",
+    "name": "守りの馬",
+    "aliases": [],
+    "expression": "moved() AND (piece(HORSE) OR (piece(BISHOP) AND promoted())) AND zone(MOVE_TO, SELF_CAMP)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.ikken-ryu",
+    "kind": "technique",
+    "name": "一間竜",
+    "aliases": [],
+    "expression": "(piece(DRAGON) OR (piece(ROOK) AND promoted())) AND (king_offset(AFTER, 0, 2) OR king_offset(AFTER, 0, -2) OR king_offset(AFTER, 2, 0))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.tasuki-no-gin",
+    "kind": "technique",
+    "name": "たすきの銀",
+    "aliases": [],
+    "expression": "piece(SILVER) AND dropped() AND ((piece_at(AFTER, FRONT_LEFT_OF_MOVE, ENEMY, ROOK) AND piece_at(AFTER, BACK_RIGHT_OF_MOVE, ENEMY, GOLD)) OR (piece_at(AFTER, FRONT_RIGHT_OF_MOVE, ENEMY, ROOK) AND piece_at(AFTER, BACK_LEFT_OF_MOVE, ENEMY, GOLD))) AND NOT attacks_ge(AFTER, MOVE_TO, ENEMY, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 4
+  },
+  {
+    "id": "technique.panti-wo-nugu",
+    "kind": "technique",
+    "name": "パンティを脱ぐ",
+    "aliases": [],
+    "expression": "piece(GOLD) AND moved() AND on_rank(MOVE_FROM, 9) AND on_rank(MOVE_TO, 8) AND (on_file_rel(MOVE_FROM, 4) OR on_file_rel(MOVE_FROM, 5))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.takujou-no-gin",
+    "kind": "technique",
+    "name": "卓上の銀",
+    "aliases": [],
+    "expression": "piece(SILVER) AND dropped() AND (on_file(MOVE_TO, 4) OR on_file(MOVE_TO, 5) OR on_file(MOVE_TO, 6)) AND (on_rank(MOVE_TO, 4) OR on_rank(MOVE_TO, 5) OR on_rank(MOVE_TO, 6))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.jijin-bisha",
+    "kind": "technique",
+    "name": "自陣飛車",
+    "aliases": [],
+    "expression": "piece(ROOK) AND dropped() AND zone(MOVE_TO, SELF_CAMP)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.jijin-kaku",
+    "kind": "technique",
+    "name": "自陣角",
+    "aliases": [],
+    "expression": "piece(BISHOP) AND dropped() AND zone(MOVE_TO, SELF_CAMP)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.nimai-bisha",
+    "kind": "technique",
+    "name": "二枚飛車",
+    "aliases": [],
+    "expression": "piece(ROOK_LIKE) AND dropped() AND board_count_ge(BEFORE, SELF, ROOK_LIKE, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hishasaki-koukan",
+    "kind": "technique",
+    "name": "飛車先交換",
+    "aliases": [],
+    "expression": "piece(PAWN) AND moved() AND captured(PAWN) AND on_file_rel(MOVE_TO, 2)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.gin-narazu",
+    "kind": "technique",
+    "name": "銀不成",
+    "aliases": [],
+    "expression": "piece(SILVER) AND moved() AND NOT promoted() AND (zone(MOVE_FROM, ENEMY_CAMP) OR zone(MOVE_TO, ENEMY_CAMP))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kaku-narazu",
+    "kind": "technique",
+    "name": "角不成",
+    "aliases": [],
+    "expression": "piece(BISHOP) AND moved() AND NOT promoted() AND (zone(MOVE_FROM, ENEMY_CAMP) OR zone(MOVE_TO, ENEMY_CAMP))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hisha-narazu",
+    "kind": "technique",
+    "name": "飛車不成",
+    "aliases": [],
+    "expression": "piece(ROOK) AND moved() AND NOT promoted() AND (zone(MOVE_FROM, ENEMY_CAMP) OR zone(MOVE_TO, ENEMY_CAMP))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.igyoku-wa-sakeyo",
+    "kind": "proverb",
+    "name": "居玉は避けよ",
+    "aliases": [],
+    "expression": "piece(KING) AND moved() AND on_file(MOVE_FROM, 5) AND on_rank(MOVE_FROM, 9)",
+    "relation": "follows",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.kin-wa-hiku-te-ni-koushu-ari",
+    "kind": "proverb",
+    "name": "金は引く手に好手あり",
+    "aliases": [],
+    "expression": "piece(GOLD) AND retreated()",
+    "relation": "pattern",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.hashigyoku-niwa-hashifu",
+    "kind": "proverb",
+    "name": "端玉には端歩",
+    "aliases": [],
+    "expression": "piece(PAWN) AND (on_file(MOVE_TO, 1) OR on_file(MOVE_TO, 9)) AND same_file(MOVE_TO, ENEMY_KING)",
+    "relation": "follows",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.ryu-wa-tekijin-uma-wa-jijin",
+    "kind": "proverb",
+    "name": "竜は敵陣に、馬は自陣に",
+    "aliases": [],
+    "expression": "((piece(HORSE) OR (piece(BISHOP) AND promoted())) AND zone(MOVE_TO, SELF_CAMP)) OR ((piece(DRAGON) OR (piece(ROOK) AND promoted())) AND zone(MOVE_TO, ENEMY_CAMP))",
+    "relation": "follows",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.keitou-no-gin",
+    "kind": "technique",
+    "name": "桂頭の銀",
+    "aliases": [],
+    "expression": "piece(SILVER) AND dropped() AND piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, KNIGHT) AND NOT checked(AFTER, ENEMY) AND NOT attacks_ge(AFTER, MOVE_TO, ENEMY, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 3
+  },
+  {
+    "id": "technique.gyokutou-zeme",
+    "kind": "technique",
+    "name": "玉頭攻め",
+    "aliases": [],
+    "expression": "piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, KING) AND attacks_from_move(AFTER, FRONT_OF_MOVE)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kakutou-zeme",
+    "kind": "technique",
+    "name": "角頭攻め",
+    "aliases": [],
+    "expression": "piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, BISHOP_LIKE) AND attacks_from_move(AFTER, FRONT_OF_MOVE)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.tsurushi-kei",
+    "kind": "technique",
+    "name": "吊るし桂",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND dropped() AND attacks_from_move(AFTER, ENEMY_KING)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.takatobi-no-kei",
+    "kind": "technique",
+    "name": "高跳びの桂",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND moved() AND attacks_ge(AFTER, MOVE_TO, ENEMY, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.wariuchi-no-gin",
+    "kind": "technique",
+    "name": "割り打ちの銀",
+    "aliases": [
+      "割打ちの銀"
+    ],
+    "expression": "piece(SILVER) AND dropped() AND piece_at(AFTER, BACK_LEFT_OF_MOVE, ENEMY, GOLD_ROOK) AND piece_at(AFTER, BACK_RIGHT_OF_MOVE, ENEMY, GOLD_ROOK) AND NOT attacked_by(AFTER, MOVE_TO, ENEMY, GOLD_ROOK) AND see_non_negative(AFTER, MOVE_TO, SELF)",
+    "relation": null,
+    "enabled": true,
+    "revision": 4
+  },
+  {
+    "id": "technique.fundoshi-no-kei",
+    "kind": "technique",
+    "name": "ふんどしの桂",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND dropped() AND piece_at(AFTER, KNIGHT_LEFT_OF_MOVE, ENEMY, SILVER_OR_HIGHER) AND piece_at(AFTER, KNIGHT_RIGHT_OF_MOVE, ENEMY, SILVER_OR_HIGHER) AND see_non_negative(AFTER, MOVE_TO, SELF)",
+    "relation": null,
+    "enabled": true,
+    "revision": 3
+  },
+  {
+    "id": "technique.ryo-tori",
+    "kind": "technique",
+    "name": "両取り",
+    "aliases": [],
+    "expression": "targets_ge(AFTER, SIGNIFICANT, 2)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kaku-ryo-tori",
+    "kind": "technique",
+    "name": "角による両取り",
+    "aliases": [],
+    "expression": "piece_at(AFTER, MOVE_TO, SELF, BISHOP_LIKE) AND targets_ge(AFTER, SIGNIFICANT, 2)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hisha-ryo-tori",
+    "kind": "technique",
+    "name": "飛車による両取り",
+    "aliases": [],
+    "expression": "piece_at(AFTER, MOVE_TO, SELF, ROOK_LIKE) AND targets_ge(AFTER, SIGNIFICANT, 2)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.waza-ari-no-kei",
+    "kind": "technique",
+    "name": "技ありの桂",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND piece_at(AFTER, KNIGHT_LEFT_OF_MOVE, ENEMY, NON_KING) AND piece_at(AFTER, KNIGHT_RIGHT_OF_MOVE, ENEMY, NON_KING)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.tokin-zeme",
+    "kind": "technique",
+    "name": "と金攻め",
+    "aliases": [],
+    "expression": "piece(PROM_PAWN) AND moved() AND (captured(GOLD_SILVER) OR targets_ge(AFTER, GOLD_SILVER, 1))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.oute-bisha",
+    "kind": "technique",
+    "name": "王手飛車",
+    "aliases": [],
+    "expression": "piece_at(AFTER, MOVE_TO, SELF, BISHOP_LIKE) AND checked(AFTER, ENEMY) AND targets_ge(AFTER, ROOK_LIKE, 1) AND see_non_negative(AFTER, MOVE_TO, SELF)",
+    "relation": null,
+    "enabled": true,
+    "revision": 3
+  },
+  {
+    "id": "technique.oute-kaku",
+    "kind": "technique",
+    "name": "王手角",
+    "aliases": [],
+    "expression": "checked(AFTER, ENEMY) AND targets_ge(AFTER, BISHOP_LIKE, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.kaku-giri",
+    "kind": "technique",
+    "name": "角切り",
+    "aliases": [],
+    "expression": "piece(BISHOP_LIKE) AND captured(ANY) AND NOT captured(BISHOP_LIKE) AND NOT captured(ROOK_LIKE) AND attacks_ge(AFTER, MOVE_TO, ENEMY, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hisha-giri",
+    "kind": "technique",
+    "name": "飛車切り",
+    "aliases": [],
+    "expression": "piece(ROOK_LIKE) AND captured(ANY) AND NOT captured(BISHOP_LIKE) AND NOT captured(ROOK_LIKE) AND attacks_ge(AFTER, MOVE_TO, ENEMY, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.uma-giri",
+    "kind": "technique",
+    "name": "馬切り",
+    "aliases": [],
+    "expression": "piece(HORSE) AND captured(ANY) AND NOT captured(BISHOP_LIKE) AND NOT captured(ROOK_LIKE) AND attacks_ge(AFTER, MOVE_TO, ENEMY, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.ryu-giri",
+    "kind": "technique",
+    "name": "竜切り",
+    "aliases": [],
+    "expression": "piece(DRAGON) AND captured(ANY) AND NOT captured(BISHOP_LIKE) AND NOT captured(ROOK_LIKE) AND attacks_ge(AFTER, MOVE_TO, ENEMY, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.nari-sute",
+    "kind": "technique",
+    "name": "成り捨て",
+    "aliases": [],
+    "expression": "moved() AND promoted() AND (NOT captured(ANY) OR captured(PAWN) OR captured(LANCE) OR captured(KNIGHT)) AND attacks_ge(AFTER, MOVE_TO, ENEMY, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.shouten-no-fu",
+    "kind": "technique",
+    "name": "焦点の歩",
+    "aliases": [],
+    "expression": "piece(PAWN) AND dropped() AND attacks_ge(BEFORE, MOVE_TO, ENEMY, 2) AND see_gain_ge(AFTER, MOVE_TO, ENEMY, PAWN) AND NOT piece_at(BEFORE, FRONT_OF_MOVE, ENEMY, ANY)",
+    "relation": null,
+    "enabled": true,
+    "revision": 2
+  },
+  {
+    "id": "technique.ryo-oute",
+    "kind": "technique",
+    "name": "両王手",
+    "aliases": [],
+    "expression": "attacks_ge(AFTER, ENEMY_KING, SELF, 2)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hiraki-oute",
+    "kind": "technique",
+    "name": "開き王手",
+    "aliases": [],
+    "expression": "moved() AND checked(AFTER, ENEMY) AND ((attacks_from_move(AFTER, ENEMY_KING) AND attacks_ge(AFTER, ENEMY_KING, SELF, 2)) OR (NOT attacks_from_move(AFTER, ENEMY_KING) AND attacks_ge(AFTER, ENEMY_KING, SELF, 1)))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hashi-zeme",
+    "kind": "technique",
+    "name": "端攻め",
+    "aliases": [
+      "端攻撃"
+    ],
+    "expression": "(on_file(MOVE_TO, 1) OR on_file(MOVE_TO, 9)) AND NOT zone(MOVE_TO, SELF_CAMP) AND ((piece_at(AFTER, MOVE_TO, SELF, PAWN) AND piece_at(AFTER, FRONT_OF_MOVE, ENEMY, ANY)) OR ((piece_at(AFTER, MOVE_TO, SELF, LANCE) OR piece_at(AFTER, MOVE_TO, SELF, ROOK_LIKE)) AND targets_ge(AFTER, ANY, 1)))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.juji-bisha",
+    "kind": "technique",
+    "name": "十字飛車",
+    "aliases": [],
+    "expression": "piece_at(AFTER, MOVE_TO, SELF, ROOK_LIKE) AND (ray_first_free(AFTER, FORWARD, ENEMY, SIGNIFICANT_NO_TOKIN) OR ray_first_free(AFTER, BACKWARD, ENEMY, SIGNIFICANT_NO_TOKIN)) AND (ray_first_free(AFTER, LEFT, ENEMY, SIGNIFICANT_NO_TOKIN) OR ray_first_free(AFTER, RIGHT, ENEMY, SIGNIFICANT_NO_TOKIN)) AND see_non_negative(AFTER, MOVE_TO, SELF)",
+    "relation": null,
+    "enabled": true,
+    "revision": 2
+  },
+  {
+    "id": "technique.tasuki-no-kaku",
+    "kind": "technique",
+    "name": "たすきの角",
+    "aliases": [],
+    "expression": "piece(BISHOP) AND dropped() AND ((ray_first(AFTER, FORWARD_LEFT, ENEMY, SIGNIFICANT) AND ray_first(AFTER, BACK_RIGHT, ENEMY, SIGNIFICANT)) OR (ray_first(AFTER, FORWARD_RIGHT, ENEMY, SIGNIFICANT) AND ray_first(AFTER, BACK_LEFT, ENEMY, SIGNIFICANT)))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.tomi-no-kaku",
+    "kind": "technique",
+    "name": "遠見の角",
+    "aliases": [],
+    "expression": "piece(BISHOP) AND dropped() AND (on_rank(MOVE_TO, 9) OR (zone(MOVE_TO, SELF_CAMP) AND (ray_first_far(AFTER, FORWARD_LEFT, ENEMY, SIGNIFICANT, 3) OR ray_first_far(AFTER, FORWARD_RIGHT, ENEMY, SIGNIFICANT, 3) OR ray_first_far(AFTER, BACK_LEFT, ENEMY, SIGNIFICANT, 3) OR ray_first_far(AFTER, BACK_RIGHT, ENEMY, SIGNIFICANT, 3))))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.dengaku-zashi",
+    "kind": "technique",
+    "name": "田楽刺し",
+    "aliases": [],
+    "expression": "piece(LANCE) AND dropped() AND ray_first(AFTER, FORWARD, ENEMY, BISHOP) AND skewer_ge(AFTER, VALUABLE, 2) AND see_non_negative(AFTER, MOVE_TO, SELF)",
+    "relation": null,
+    "enabled": true,
+    "revision": 3
+  },
+  {
+    "id": "technique.koma-bashira",
+    "kind": "technique",
+    "name": "駒柱",
+    "aliases": [],
+    "expression": "file_full(AFTER)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.gyoku-tanki",
+    "kind": "technique",
+    "name": "玉単騎",
+    "aliases": [],
+    "expression": "piece(KING) AND lone_king(AFTER)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.gyoku-hi-sekkin",
+    "kind": "technique",
+    "name": "玉飛接近",
+    "aliases": [],
+    "expression": "(piece(KING) OR piece(ROOK_LIKE)) AND king_piece_close(AFTER, ROOK_LIKE, 2) AND NOT king_piece_close(BEFORE, ROOK_LIKE, 2)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.hikae-no-kei",
+    "kind": "technique",
+    "name": "控えの桂",
+    "aliases": [],
+    "expression": "piece(KNIGHT) AND dropped() AND NOT checked(AFTER, ENEMY) AND next_knight_check(AFTER)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.jun-oute-hisha",
+    "kind": "technique",
+    "name": "間接王手飛車",
+    "aliases": [
+      "準王手飛車"
+    ],
+    "expression": "piece_at(AFTER, MOVE_TO, SELF, BISHOP_LIKE) AND NOT checked(AFTER, ENEMY) AND pins_to_king(AFTER, ROOK_LIKE) AND see_non_negative(AFTER, MOVE_TO, SELF)",
+    "relation": null,
+    "enabled": true,
+    "revision": 2
+  },
+  {
+    "id": "technique.kaku-niwa-kaku",
+    "kind": "technique",
+    "name": "角には角",
+    "aliases": [],
+    "expression": "piece_at(AFTER, MOVE_TO, SELF, BISHOP_LIKE) AND targets_ge(AFTER, BISHOP_LIKE, 1) AND ((ray_first(AFTER, FORWARD_LEFT, ENEMY, BISHOP_LIKE) AND ray_first(AFTER, BACK_RIGHT, SELF, VALUABLE)) OR (ray_first(AFTER, FORWARD_RIGHT, ENEMY, BISHOP_LIKE) AND ray_first(AFTER, BACK_LEFT, SELF, VALUABLE)) OR (ray_first(AFTER, BACK_LEFT, ENEMY, BISHOP_LIKE) AND ray_first(AFTER, FORWARD_RIGHT, SELF, VALUABLE)) OR (ray_first(AFTER, BACK_RIGHT, ENEMY, BISHOP_LIKE) AND ray_first(AFTER, FORWARD_LEFT, SELF, VALUABLE)))",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.aigoma-seikyu",
+    "kind": "technique",
+    "name": "合駒請求",
+    "aliases": [],
+    "expression": "long_check_gap(AFTER)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.ido-ai",
+    "kind": "technique",
+    "name": "移動合い",
+    "aliases": [],
+    "expression": "moved() AND NOT piece(KING) AND NOT captured(ANY) AND checked(BEFORE, SELF) AND NOT checked(AFTER, SELF) AND blocks_long_check(BEFORE, 1)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.naka-ai",
+    "kind": "technique",
+    "name": "中合い",
+    "aliases": [],
+    "expression": "dropped() AND checked(BEFORE, SELF) AND NOT checked(AFTER, SELF) AND blocks_long_check(BEFORE, 2)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.jun-oute-kaku",
+    "kind": "technique",
+    "name": "準王手角",
+    "aliases": [],
+    "expression": "(piece_at(AFTER, MOVE_TO, SELF, ROOK_LIKE) OR piece_at(AFTER, MOVE_TO, SELF, LANCE)) AND NOT checked(AFTER, ENEMY) AND pins_to_king(AFTER, BISHOP_LIKE)",
+    "relation": null,
+    "enabled": false,
+    "revision": 1
+  },
+  {
+    "id": "technique.tsugi-fu",
+    "kind": "technique",
+    "name": "継ぎ歩",
+    "aliases": [],
+    "expression": "piece(PAWN) AND dropped() AND prev_by(1, ENEMY) AND prev_piece(1, PAWN) AND prev_captured(1, PAWN) AND prev_to_is(1, FRONT_OF_MOVE)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "technique.renda-no-fu",
+    "kind": "technique",
+    "name": "連打の歩",
+    "aliases": [],
+    "expression": "piece(PAWN) AND dropped() AND prev_by(2, SELF) AND prev_dropped(2) AND prev_piece(2, PAWN) AND prev_to_same_file(2) AND prev_by(1, ENEMY) AND prev_captured(1, PAWN) AND prev_to_equals(1, 2)",
+    "relation": null,
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.kei-wa-hikaete-ute",
+    "kind": "proverb",
+    "name": "桂は控えて打て",
+    "aliases": [],
+    "expression": "technique(控えの桂)",
+    "relation": "follows",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.gedan-no-kyo-ni-chikara-ari",
+    "kind": "proverb",
+    "name": "下段の香に力あり",
+    "aliases": [],
+    "expression": "technique(下段の香)",
+    "relation": "follows",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.kinzoko-no-fu-iwa-yorimo-katashi",
+    "kind": "proverb",
+    "name": "金底の歩、岩よりも堅し",
+    "aliases": [],
+    "expression": "technique(金底の歩)",
+    "relation": "follows",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.shouten-no-fu-ni-koushu-ari",
+    "kind": "proverb",
+    "name": "焦点の歩に好手あり",
+    "aliases": [],
+    "expression": "technique(焦点の歩)",
+    "relation": "pattern",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.hisha-wa-juji-ni-tsukae",
+    "kind": "proverb",
+    "name": "飛車は十字に使え",
+    "aliases": [],
+    "expression": "technique(十字飛車)",
+    "relation": "follows",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.gin-wa-narazu-ni-koushu-ari",
+    "kind": "proverb",
+    "name": "銀は成らずに好手あり",
+    "aliases": [],
+    "expression": "technique(銀不成)",
+    "relation": "pattern",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.kaku-niwa-kaku",
+    "kind": "proverb",
+    "name": "角には角",
+    "aliases": [],
+    "expression": "technique(角には角)",
+    "relation": "follows",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.chuudan-gyoku-wa-yosenikushi",
+    "kind": "proverb",
+    "name": "中段玉は寄せにくし",
+    "aliases": [],
+    "expression": "technique(中段玉)",
+    "relation": "state",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.gyoku-hi-sekkin-subekarazu",
+    "kind": "proverb",
+    "name": "玉飛接近すべからず",
+    "aliases": [],
+    "expression": "technique(玉飛接近)",
+    "relation": "violates",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.kyo-wa-gedan-kara-ute",
+    "kind": "proverb",
+    "name": "香は下段から打て",
+    "aliases": [],
+    "expression": "technique(下段の香)",
+    "relation": "follows",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.hishasaki-no-fu-koukan-mittsu-no-toku-ari",
+    "kind": "proverb",
+    "name": "飛車先の歩交換三つの得あり",
+    "aliases": [],
+    "expression": "technique(飛車先交換)",
+    "relation": "pattern",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.tokin-wa-osoi-youde-hayai",
+    "kind": "proverb",
+    "name": "と金は遅いようで速い",
+    "aliases": [],
+    "expression": "technique(と金攻め)",
+    "relation": "pattern",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.fu-no-nai-shogi-wa-make-shogi",
+    "kind": "proverb",
+    "name": "歩のない将棋は負け将棋",
+    "aliases": [],
+    "expression": "technique(歩切れ)",
+    "relation": "state",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.kaisen-wa-fu-no-tsukisute-kara",
+    "kind": "proverb",
+    "name": "開戦は歩の突き捨てから",
+    "aliases": [],
+    "expression": "technique(突き捨て)",
+    "relation": "pattern",
+    "enabled": true,
+    "revision": 1
+  },
+  {
+    "id": "proverb.keitou-no-gyoku-yosenikushi",
+    "kind": "proverb",
+    "name": "桂頭の玉、寄せにくし",
+    "aliases": [],
+    "expression": "technique(桂頭の玉)",
+    "relation": "state",
+    "enabled": true,
+    "revision": 1
+  }
+]
