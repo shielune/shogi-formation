@@ -15,15 +15,17 @@
 === name: 矢倉
 parent: 居飛車
 side: ibisha
+bishop_exchange: never
+board: B
 
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
-. . P . . . . . .
-. P S . . . . . .
-. . . . . . . R .
+. . P ?P ?P . . . .
+. P S ?G . . . . .
+. . ?G . . . . R .
 . . . . . . . . .
 
 === name: 矢倉▲3七銀戦法
@@ -57,6 +59,7 @@ side: ibisha
 
 === name: 脇システム
 parent: その他
+side: ibisha
 
 . . . . _ . . . .
 . r . . . . g . .
@@ -71,6 +74,7 @@ parent: その他
 === name: 森下システム
 finish: 7 9 > 6 8
 parent: その他
+side: ibisha
 ply: max 29
 
 . . . . . . b . .
@@ -99,6 +103,7 @@ side: ibisha
 
 === name: 四手角
 parent: その他
+side: ibisha
 visited: B 3 5
 visited: B 3 7
 visited: B 4 8
@@ -116,6 +121,7 @@ visited: B 5 9
 
 === name: 雀刺し
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -174,6 +180,7 @@ visited: R 2 8
 
 === name: 英春流かまいたち戦法
 parent: その他
+side: ibisha
 visited: S 4 8
 
 . . . . . . . . .
@@ -203,13 +210,14 @@ side: ibisha
 === name: 阿久津流急戦矢倉
 parent: 居飛車
 side: ibisha
+no_drop: true
 
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
 . . . . B . . . .
-. . . . . . . . .
+. . P . . . . . .
 . . . . . . . . .
 . . G . G . . . .
 . . . K . . . . .
@@ -245,6 +253,7 @@ P . . . . . . . .
 
 === name: 屋敷流二枚銀
 parent: その他
+side: ibisha
 aliases: 忍者銀, ニンニン戦法
 
 . . . . . . . . .
@@ -260,6 +269,7 @@ aliases: 忍者銀, ニンニン戦法
 === name: 雁木戦法
 parent: 居飛車
 side: ibisha
+bishop_exchange: never
 
 . . . . . . . . .
 . . . . . . . . .
@@ -267,9 +277,9 @@ side: ibisha
 . . . . . . . . .
 . . . . . . . . .
 . . P P . . . . .
-. . . S . . . . .
-. . . . . . . . .
-. N . . . . . . .
+. . [!S] S . . . . .
+. . G . . . . . .
+[!K] N . . . . . . .
 
 === name: 相掛かり
 parent: 居飛車
@@ -302,6 +312,7 @@ side: ibisha
 
 === name: 塚田スペシャル
 parent: 相掛かり
+side: ibisha
 
 . . _ . . . . . .
 . . . . . . g . .
@@ -329,6 +340,7 @@ side: ibisha
 
 === name: 5手爆弾
 parent: その他
+side: either
 ply: 5
 
 . . . . . . . . .
@@ -343,6 +355,7 @@ ply: 5
 
 === name: 7手爆弾
 parent: その他
+side: either
 ply: 7
 
 . . . . . . . . .
@@ -357,6 +370,7 @@ ply: 7
 
 === name: 必笑ひっかけ戦法
 parent: 5手爆弾
+side: either
 aliases: 原内流
 ply: 7
 
@@ -372,6 +386,7 @@ ply: 7
 
 === name: ノーガード戦法
 parent: その他
+side: either
 ply: max 21
 
 . . . . k . s +R .
@@ -417,6 +432,7 @@ side: ibisha
 === name: 青野流
 finish: 5 9 > 5 8
 parent: 横歩取り
+side: ibisha
 
 . . . . . . s . .
 . . . . . . g . .
@@ -431,6 +447,7 @@ parent: 横歩取り
 === name: 勇気流
 finish: 5 9 > 6 8
 parent: 横歩取り
+side: ibisha
 
 . . . . . . s . .
 . . . . . . g . .
@@ -444,6 +461,7 @@ parent: 横歩取り
 
 === name: 竹部スペシャル
 parent: 横歩取り
+side: ibisha
 aliases: 竹部流
 ply: 19
 
@@ -460,6 +478,7 @@ ply: 19
 === name: △3三角型空中戦法
 finish: 8 8 > 7 7
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . g b .
@@ -473,6 +492,7 @@ parent: その他
 
 === name: 中座飛車
 parent: △3三角型空中戦法
+side: ibisha
 aliases: △8五飛車戦法, 横歩取り△8五飛
 ply: 20
 
@@ -488,6 +508,7 @@ ply: 20
 
 === name: △3三桂戦法
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . g b .
@@ -501,6 +522,7 @@ parent: その他
 
 === name: 中原飛車
 parent: その他
+side: either
 
 . . . . . . . . .
 . . . . . . . . .
@@ -515,6 +537,8 @@ parent: その他
 === name: 袖飛車
 finish: 2 8 > 3 8
 parent: その他
+side: ibisha
+ply: max 40
 
 . . . . . . . . .
 . . . . . . . . .
@@ -528,6 +552,7 @@ parent: その他
 
 === name: △7二飛亜急戦
 parent: 袖飛車
+side: ibisha
 
 . . . . . . . . .
 . . . . . . r . .
@@ -541,6 +566,7 @@ parent: 袖飛車
 
 === name: 森安流袖飛車穴熊
 parent: その他
+side: ibisha
 ply: max 25
 
 . . . . . . . . .
@@ -555,6 +581,7 @@ ply: max 25
 
 === name: 羽生式袖飛車
 parent: その他
+side: ibisha
 ply: max 5
 
 . . . . . . . . .
@@ -569,6 +596,7 @@ ply: max 5
 
 === name: 加藤流袖飛車
 parent: 袖飛車
+side: ibisha
 
 . . . . . . . . .
 . . . . r . . . .
@@ -582,6 +610,7 @@ parent: 袖飛車
 
 === name: 棒玉袖飛車
 parent: 袖飛車
+side: ibisha
 visited: K 4 8
 
 . . . . . . . . .
@@ -596,6 +625,7 @@ visited: K 4 8
 
 === name: 初手▲3六歩戦法
 parent: その他
+side: either
 ply: 1
 
 . . . . . . . . .
@@ -610,6 +640,7 @@ ply: 1
 
 === name: 2手目△7四歩戦法
 parent: その他
+side: either
 ply: 2
 
 . . . . . . . . .
@@ -624,8 +655,9 @@ ply: 2
 
 === name: 右四間飛車
 finish: 2 8 > 4 8
-parent: 振り飛車
-side: furibisha
+parent: 居飛車
+side: ibisha
+ply: max 40
 
 . . . . . . . . .
 . . . . . . . . .
@@ -639,7 +671,7 @@ side: furibisha
 
 === name: 右四間飛車急戦
 parent: 右四間飛車
-side: furibisha
+side: ibisha
 
 . . . . . . . . .
 . . . . . r . . .
@@ -653,7 +685,7 @@ L . . . . . . . .
 
 === name: 右四間飛車左美濃
 parent: 右四間飛車
-side: furibisha
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -667,7 +699,7 @@ side: furibisha
 
 === name: 右四間飛車超急戦
 parent: 右四間飛車
-side: furibisha
+side: ibisha
 ply: max 9
 
 . . . . . . _ . .
@@ -713,6 +745,7 @@ visited: +B 8 8
 === name: 角換わり腰掛け銀旧型
 parent: 居飛車
 side: ibisha
+bishop_exchange: any
 
 . . . . . . . . .
 . . . . . . . . .
@@ -727,6 +760,7 @@ side: ibisha
 === name: 角換わり腰掛け銀
 parent: 居飛車
 side: ibisha
+bishop_exchange: any
 
 . . . . . . . . .
 . . . . . . . . .
@@ -755,6 +789,7 @@ side: ibisha
 === name: 角換わり早繰り銀
 parent: 居飛車
 side: ibisha
+bishop_exchange: any
 
 . . . . . . . . .
 . . . . . . g . .
@@ -768,6 +803,7 @@ side: ibisha
 
 === name: 木村定跡
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . r . . g . g k .
@@ -781,6 +817,7 @@ parent: その他
 
 === name: 新ポンポン桂
 parent: その他
+side: ibisha
 visited: N 3 7
 
 . . . . . . . . .
@@ -795,6 +832,7 @@ visited: N 3 7
 
 === name: 3手目▲7七角戦法
 parent: その他
+side: either
 ply: 3
 
 . . . . . . . . .
@@ -809,6 +847,7 @@ ply: 3
 
 === name: 4手目△3三角戦法
 parent: その他
+side: either
 ply: 4
 
 . . . . . . . . .
@@ -824,6 +863,7 @@ ply: 4
 === name: 筋違い角
 finish: 4 5 打
 parent: その他
+side: either
 
 . . . . . . . . .
 . . _ _ _ . . . .
@@ -837,6 +877,7 @@ parent: その他
 
 === name: 相筋違い角
 parent: その他
+side: either
 
 . . . . . . . . .
 . . _ _ _ . . . .
@@ -850,7 +891,7 @@ parent: その他
 
 === name: 筋違い角阪田流
 parent: 振り飛車
-side: furibisha
+side: either
 ply: max 11
 
 . . . . . . . . .
@@ -865,6 +906,7 @@ ply: max 11
 
 === name: 筋違い角蟻地獄戦法
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . g . .
@@ -878,6 +920,7 @@ parent: その他
 
 === name: ゴリ違い角
 parent: その他
+side: ibisha
 ply: max 13
 
 . . . . . . . . .
@@ -893,6 +936,7 @@ ply: max 13
 === name: 引き角
 finish: 8 8 > 7 9
 parent: その他
+side: either
 
 . . . . . . . . .
 . . . . . . . . .
@@ -906,6 +950,7 @@ parent: その他
 
 === name: 鳥刺し
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -920,6 +965,7 @@ parent: その他
 === name: 嬉野流
 finish: 7 9 > 6 8
 parent: その他
+side: either
 ply: max 2
 
 . . . . . . . . .
@@ -934,6 +980,7 @@ ply: max 2
 
 === name: 新嬉野流
 parent: 嬉野流
+side: ibisha
 ply: max 10
 visited: S 6 8
 
@@ -949,6 +996,7 @@ visited: S 6 8
 
 === name: 飯島流引き角戦法
 parent: その他
+side: ibisha
 visited: K 7 9
 
 . . . . . . . . .
@@ -979,6 +1027,7 @@ P . P . . P . _ .
 
 === name: ドラゴンスペシャル
 parent: その他
+side: ibisha
 visited: S 5 9
 
 . . . . . . . . .
@@ -993,6 +1042,7 @@ visited: S 5 9
 
 === name: クルクル角
 parent: その他
+side: ibisha
 visited: B 7 5
 
 . . . . . . . . .
@@ -1068,6 +1118,7 @@ side: ibisha
 === name: 早繰り銀
 finish: 3 7 > 4 6
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1081,6 +1132,7 @@ parent: その他
 
 === name: 極限早繰り銀
 parent: 早繰り銀
+side: ibisha
 ply: max 16
 
 . . . . . . . . .
@@ -1095,6 +1147,7 @@ ply: max 16
 
 === name: △3三金型早繰り銀
 parent: 角換わり早繰り銀
+side: ibisha
 
 . . . . . . . . .
 . r . . . . . . .
@@ -1108,7 +1161,6 @@ parent: 角換わり早繰り銀
 
 === name: 腰掛け銀
 finish: 4 7 > 5 6
-parent: 居飛車
 side: ibisha
 
 . . . . . . . . .
@@ -1123,6 +1175,7 @@ side: ibisha
 
 === name: 鎖鎌銀
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1136,6 +1189,7 @@ parent: その他
 
 === name: UFO銀
 parent: その他
+side: ibisha
 visited: S 2 7
 
 . . . . . . . . .
@@ -1151,6 +1205,7 @@ visited: S 2 7
 === name: 棒金
 finish: 2 7 > 2 6
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1164,6 +1219,7 @@ parent: その他
 
 === name: きｍきｍ金
 parent: その他
+side: ibisha
 visited: G 7 7
 
 . . . . . . . . .
@@ -1178,6 +1234,7 @@ visited: G 7 7
 
 === name: 早繰り金
 parent: その他
+side: ibisha
 visited: G 3 7
 
 . . . . . . . . .
@@ -1192,6 +1249,7 @@ visited: G 3 7
 
 === name: ゴリラの右手
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1205,6 +1263,7 @@ parent: その他
 
 === name: UFO金
 parent: その他
+side: ibisha
 visited: G 2 7
 
 . . . . . . . . .
@@ -1219,6 +1278,7 @@ visited: G 2 7
 
 === name: ▲5七金戦法
 parent: その他
+side: ibisha
 aliases: ▲4六金戦法, 金立ち戦法
 
 . . . . . . . . .
@@ -1233,6 +1293,7 @@ aliases: ▲4六金戦法, 金立ち戦法
 
 === name: カニカニ金
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . r . . . . . . .
@@ -1246,6 +1307,7 @@ parent: その他
 
 === name: ▲4六銀右急戦
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1259,6 +1321,7 @@ parent: その他
 
 === name: ▲4六銀左急戦
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1272,6 +1335,7 @@ parent: その他
 
 === name: エルモ急戦
 parent: 居飛車
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1285,6 +1349,7 @@ parent: 居飛車
 
 === name: 山田定跡
 parent: その他
+side: ibisha
 aliases: 美崎定跡
 
 . . . . . . . . .
@@ -1299,6 +1364,7 @@ aliases: 美崎定跡
 
 === name: 鷺宮定跡
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . r s . .
@@ -1313,6 +1379,7 @@ parent: その他
 === name: ▲4五歩早仕掛け
 finish: 4 6 > 4 5
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1326,6 +1393,7 @@ parent: その他
 
 === name: 左美濃急戦
 parent: 居飛車
+side: ibisha
 aliases: 居角左美濃急戦
 
 . . . . . . . . .
@@ -1340,6 +1408,7 @@ aliases: 居角左美濃急戦
 
 === name: へなちょこ急戦
 parent: その他
+side: ibisha
 aliases: へな急
 
 . . . . . . . . .
@@ -1354,6 +1423,7 @@ _ . _ . . . N . .
 
 === name: 玉頭位取り
 parent: その他
+side: either
 ply: max 41
 
 . . . . . . . . .
@@ -1368,6 +1438,7 @@ ply: max 41
 
 === name: 6筋位取り
 parent: その他
+side: either
 ply: max 41
 
 . . . . . . . . .
@@ -1382,6 +1453,7 @@ ply: max 41
 
 === name: 5筋位取り
 parent: その他
+side: either
 ply: max 41
 
 . . . . . . . . .
@@ -1396,6 +1468,7 @@ ply: max 41
 
 === name: ショーダンオリジナル
 parent: 5筋位取り
+side: ibisha
 visited: S 5 7
 
 . . . . . . . . .
@@ -1410,6 +1483,7 @@ visited: S 5 7
 
 === name: 銀雲雀
 parent: 5筋位取り
+side: ibisha
 visited: S 5 7
 
 . . . . . . . . .
@@ -1424,6 +1498,7 @@ visited: S 5 7
 
 === name: ポンポン桂
 parent: その他
+side: ibisha
 aliases: 富沢キック
 visited: N 3 7
 
@@ -1439,6 +1514,7 @@ visited: N 3 7
 
 === name: 金無双急戦
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1452,6 +1528,7 @@ parent: その他
 
 === name: △2三歩戦法
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . g b .
@@ -1465,6 +1542,7 @@ parent: その他
 
 === name: △4五角戦法
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . g s .
@@ -1479,6 +1557,7 @@ parent: その他
 === name: 対振り持久戦
 finish: 8 8 > 7 7, 6 8 > 7 8
 parent: 居飛車
+side: ibisha
 
 . . . . . . . . .
 . . . . ?r ?r ?r ?r .
@@ -1492,6 +1571,7 @@ parent: 居飛車
 
 === name: へなちょこ持久戦
 parent: その他
+side: ibisha
 visited: B 8 8
 
 . . . . . . . . .
@@ -1506,6 +1586,7 @@ _ . _ . . . N . .
 
 === name: 一直線穴熊
 parent: 居飛車
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1519,6 +1600,7 @@ K N S . . . . . .
 
 === name: 2手目△6二銀戦法
 parent: その他
+side: either
 ply: 2
 
 . . . . . . . . .
@@ -1533,6 +1615,7 @@ ply: 2
 
 === name: 丸山ワクチン
 parent: その他
+side: ibisha
 ply: max 11
 
 . . . . k . . . .
@@ -1548,6 +1631,7 @@ P . . . . . . . .
 === name: 超速▲3七銀
 finish: 3 7 > 4 6
 parent: その他
+side: ibisha
 aliases: 超速
 ply: max 17
 
@@ -1563,6 +1647,7 @@ ply: max 17
 
 === name: 超急戦
 parent: その他
+side: either
 ply: max 19
 visited: +R 2 4
 
@@ -1578,6 +1663,7 @@ visited: +R 2 4
 
 === name: 村田システム
 parent: その他
+side: ibisha
 ply: max 15
 
 . . . . . . . . .
@@ -1592,6 +1678,7 @@ ply: max 15
 
 === name: 新村田システム
 parent: その他
+side: ibisha
 ply: max 30
 visited: S 3 7
 
@@ -1607,6 +1694,7 @@ visited: S 3 7
 
 === name: 右玉
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1635,6 +1723,7 @@ visited: K 5 9
 
 === name: 羽生流右玉
 parent: 右玉
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1676,6 +1765,7 @@ side: ibisha
 
 === name: リッチブリッジ
 parent: 雁木右玉
+side: ibisha
 aliases: 金銀橋
 
 . . . . . . . . .
@@ -1690,6 +1780,7 @@ aliases: 金銀橋
 
 === name: ツノ銀型右玉
 parent: 右玉
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1703,6 +1794,7 @@ parent: 右玉
 
 === name: 三段右玉
 parent: 右玉
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1716,6 +1808,7 @@ parent: 右玉
 
 === name: 清野流岐阜戦法
 parent: 右玉
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1729,6 +1822,7 @@ parent: 右玉
 
 === name: 間宮久夢流
 parent: 右玉
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1742,6 +1836,7 @@ parent: 右玉
 
 === name: 風車
 parent: 右玉
+side: either
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1755,6 +1850,7 @@ parent: 右玉
 
 === name: 新風車
 parent: 風車
+side: either
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1768,6 +1864,7 @@ parent: 風車
 
 === name: アヒル戦法
 parent: その他
+side: either
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1781,6 +1878,7 @@ parent: その他
 
 === name: 裏アヒル戦法
 parent: その他
+side: either
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1794,6 +1892,7 @@ parent: その他
 
 === name: つくつくぼうし戦法
 parent: その他
+side: either
 visited: R 2 6
 
 . . . . . . . . .
@@ -1809,6 +1908,7 @@ visited: R 2 6
 === name: ひねり飛車
 finish: 2 6 > 3 6
 parent: その他
+side: either
 aliases: 縦歩取り, 児玉屋組
 
 . . . . . . . . .
@@ -1823,6 +1923,7 @@ aliases: 縦歩取り, 児玉屋組
 
 === name: 耀龍ひねり飛車
 parent: ひねり飛車
+side: either
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1836,6 +1937,7 @@ parent: ひねり飛車
 
 === name: xaby角戦法
 parent: 一手損角換わり
+side: ibisha
 ply: max 8
 
 . . . . . . . . .
@@ -1850,6 +1952,7 @@ ply: max 8
 
 === name: 鏡の左早繰り銀
 parent: 一手損角換わり
+side: ibisha
 aliases: 新xaby角戦法
 ply: max 10
 
@@ -1865,6 +1968,7 @@ ply: max 10
 
 === name: 目くらまし戦法
 parent: その他
+side: ibisha
 aliases: 浮き浮き飛車戦法
 ply: max 8
 
@@ -1880,6 +1984,7 @@ ply: max 8
 
 === name: 地下鉄飛車
 parent: その他
+side: either
 visited: R 3 9
 visited: R 2 9
 
@@ -1894,22 +1999,24 @@ visited: R 2 9
 R . . . . . . . .
 
 === name: ウソ矢倉
-parent: 居飛車
-side: ibisha
-ply: max 8
+finish: 2 8 > 5 8, 2 8 > 6 8, 2 8 > 7 8
+parent: 振り飛車
+side: furibisha
+ply: max 20
 
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
-. p . . . . . . .
+. . . . . . . . .
 . . P P . . . . .
-. P S . . . . P .
-. B . . . . . R .
+. P S . . . . . .
+. B . . . . . . .
 . . . . . . . . .
 
 === name: きんとうん戦法
 parent: その他
+side: ibisha
 ply: 9
 
 . . . . . . s . .
@@ -1924,6 +2031,7 @@ ply: 9
 
 === name: 都成流△3一金
 parent: その他
+side: ibisha
 ply: max 9
 
 . . . . . . . . .
@@ -1938,6 +2046,7 @@ ply: max 9
 
 === name: 花村流名古屋戦法
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1951,7 +2060,10 @@ parent: その他
 
 === name: 腰掛け金
 parent: その他
+side: either
 visited: G 4 7
+no_drop: true
+ply: max 40
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1965,6 +2077,9 @@ visited: G 4 7
 
 === name: 暴銀
 parent: その他
+side: either
+no_drop: true
+ply: max 40
 
 . . . . . . . . l
 . . . . . . . . _
@@ -1979,6 +2094,8 @@ parent: その他
 === name: 棒玉
 finish: 3 8 > 2 7
 parent: その他
+side: ibisha
+ply: max 40
 
 . . . . . . . . .
 . . . . . . . . .
@@ -1994,6 +2111,7 @@ parent: その他
 finish: 2 8 > 5 8
 parent: 振り飛車
 side: furibisha
+ply: max 40
 
 . . . . . . . . .
 . . . . . . . . .
@@ -2142,6 +2260,7 @@ B . . . . . . . .
 
 === name: タランチュラ戦法
 parent: その他
+side: furibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -2171,6 +2290,7 @@ ply: max 8
 
 === name: 遠山流
 parent: ゴキゲン中飛車
+side: furibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -2199,6 +2319,7 @@ side: furibisha
 
 === name: ヒラメ戦法
 parent: その他
+side: furibisha
 aliases: 平目
 
 . . . . . . . . .
@@ -2213,6 +2334,7 @@ aliases: 平目
 
 === name: カニカニ銀
 parent: 原始中飛車
+side: furibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -2229,6 +2351,7 @@ parent: 振り飛車
 finish: 2 8 > 6 8
 side: furibisha
 visited: R 2 8
+ply: max 40
 
 . . . . . . . . .
 . . . . . . . . .
@@ -2330,6 +2453,7 @@ side: furibisha
 
 === name: 室岡システム
 parent: 四間飛車
+side: furibisha
 visited: G 4 9
 
 . . . . . . . . .
@@ -2358,6 +2482,7 @@ side: furibisha
 
 === name: レグスペ
 parent: 四間飛車
+side: either
 aliases: 白色レグホンスペシャル
 
 . . . . . . . . .
@@ -2372,6 +2497,7 @@ aliases: 白色レグホンスペシャル
 
 === name: やばボーズ流
 parent: 四間飛車
+side: furibisha
 visited: K 4 8
 
 . . . . . . . . .
@@ -2386,6 +2512,7 @@ visited: K 4 8
 
 === name: 錆刀戦法
 parent: 四間飛車
+side: furibisha
 aliases: 宗歩四間飛車, 錆刀四間飛車
 
 . . . . . . . . .
@@ -2416,6 +2543,8 @@ visited: R 6 8
 === name: 魔界四間飛車
 parent: 四間飛車
 side: furibisha
+no_drop: true
+ply: max 40
 
 . . . . . . . . .
 . . . . . . . . .
@@ -2431,6 +2560,7 @@ side: furibisha
 parent: 振り飛車
 finish: 2 8 > 7 8
 side: furibisha
+ply: max 40
 
 . . . . . . . . .
 . . . . . . . . .
@@ -2445,6 +2575,7 @@ side: furibisha
 === name: 初手▲7八飛戦法
 finish: 2 8 > 7 8
 parent: 三間飛車
+side: furibisha
 aliases: 猫だまし戦法
 ply: 1
 visited: R 2 8
@@ -2461,6 +2592,7 @@ visited: R 2 8
 
 === name: 2手目△3二飛戦法
 parent: 三間飛車
+side: furibisha
 ply: 2
 
 . . . . . . . . .
@@ -2490,6 +2622,7 @@ side: furibisha
 
 === name: 3→4→3戦法
 parent: 三間飛車
+side: furibisha
 ply: 12
 visited: R 6 8
 
@@ -2505,6 +2638,7 @@ visited: R 6 8
 
 === name: 戸辺流4→3戦法
 parent: 3→4→3戦法
+side: furibisha
 ply: 10
 visited: R 6 8
 
@@ -2520,6 +2654,7 @@ visited: R 6 8
 
 === name: 真部流
 parent: 三間飛車
+side: furibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -2548,6 +2683,7 @@ side: furibisha
 
 === name: △3三飛戦法
 parent: 三間飛車
+side: furibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -2649,6 +2785,7 @@ side: furibisha
 
 === name: トマホーク
 parent: 三間飛車
+side: furibisha
 aliases: トマホーク三間飛車
 
 . . . . . . . . .
@@ -2709,6 +2846,7 @@ side: furibisha
 
 === name: 早石田
 parent: 三間飛車
+side: furibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -2722,6 +2860,7 @@ parent: 三間飛車
 
 === name: ムリヤリ早石田
 parent: 三間飛車
+side: furibisha
 ply: max 6
 visited: R 7 8
 
@@ -2781,6 +2920,7 @@ ply: 7
 
 === name: 鈴木流早石田
 parent: 三間飛車
+side: furibisha
 ply: 13
 
 . . . . . . . . .
@@ -2795,6 +2935,7 @@ ply: 13
 
 === name: 久保流早石田
 parent: 三間飛車
+side: furibisha
 ply: 11
 
 . . . . . . . . .
@@ -2810,7 +2951,7 @@ ply: 11
 === name: 鬼殺し
 finish: 8 9 > 7 7
 parent: 三間飛車
-side: furibisha
+side: either
 ply: 3
 
 . . . . . . . . .
@@ -2841,6 +2982,8 @@ ply: 9
 === name: 向かい飛車
 parent: 振り飛車
 side: furibisha
+no_drop: true
+ply: max 60
 
 . . . . . . . . .
 . . . . . . . . .
@@ -2854,7 +2997,7 @@ side: furibisha
 
 === name: 逆棒銀
 parent: 向かい飛車
-side: ibisha
+side: furibisha
 visited: S 7 7
 
 . . . . . . . . .
@@ -2944,6 +3087,7 @@ ply: 8
 
 === name: 高田流左玉
 parent: 向かい飛車
+side: furibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -2957,6 +3101,7 @@ parent: 向かい飛車
 
 === name: 角頭歩戦法
 parent: その他
+side: either
 ply: max 4
 
 . . . . . . . . .
@@ -2971,6 +3116,7 @@ ply: max 4
 
 === name: 金沢流
 parent: その他
+side: either
 ply: max 4
 
 . . . . . . . . .
@@ -2985,6 +3131,7 @@ ply: max 4
 
 === name: 菜々河流△4四角
 parent: その他
+side: either
 ply: max 8
 
 . . . . . . . . .
@@ -3014,6 +3161,7 @@ visited: R 2 8
 
 === name: 天彦流▲6六角
 parent: その他
+side: either
 ply: max 3
 
 . . . . . . . . .
@@ -3043,6 +3191,7 @@ ply: max 9
 
 === name: ショーダンシステム
 parent: 向かい飛車
+side: furibisha
 ply: max 45
 
 . . . . . . . . .
@@ -3057,6 +3206,7 @@ ply: max 45
 
 === name: 英春流カメレオン
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -3070,6 +3220,7 @@ parent: その他
 
 === name: 鬼六流どっかん飛車
 parent: 原始中飛車
+side: furibisha
 aliases: 女殺しドッカン飛車, 鬼六流ドッカン飛車
 ply: max 19
 visited: R 5 8
@@ -3101,6 +3252,7 @@ L . . . . . . . .
 
 === name: Uターン飛車
 parent: その他
+side: either
 visited: R 8 8
 visited: R 7 8
 visited: R 6 8
@@ -3119,6 +3271,7 @@ visited: R 5 8
 === name: 穴角戦法
 finish: 8 8 > 9 9
 parent: その他
+side: either
 
 . . . . . . . . .
 . . . . . . . . .
@@ -3146,6 +3299,7 @@ B * . . . . . . .
 
 === name: 初手▲7八銀戦法
 parent: その他
+side: either
 ply: 1
 
 . . . . . . . . .
@@ -3160,6 +3314,7 @@ ply: 1
 
 === name: 2手目△3二銀システム
 parent: その他
+side: either
 ply: 2
 
 . . . . . . . . .
@@ -3174,6 +3329,7 @@ ply: 2
 
 === name: メイドシステム
 parent: 初手▲7八銀戦法
+side: either
 ply: max 4
 visited: B 8 8
 
@@ -3189,6 +3345,7 @@ visited: B 8 8
 
 === name: ネコ式タテ歩取り
 parent: その他
+side: ibisha
 visited: R 2 6
 
 . . . . . . . . .
@@ -3218,8 +3375,11 @@ visited: S 2 7
 
 === name: たこ金戦法
 parent: その他
+side: either
 aliases: 対ひねり飛車たこ金戦法
 visited: G 7 7
+no_drop: true
+ply: max 40
 
 . . . . . . . . .
 . . . . . . . . .
@@ -3233,6 +3393,7 @@ visited: G 7 7
 
 === name: ゴリゴリ金
 parent: その他
+side: furibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -3246,6 +3407,7 @@ parent: その他
 
 === name: パックマン戦法
 parent: その他
+side: either
 ply: 2
 
 . . . . . . . . .
@@ -3260,6 +3422,7 @@ ply: 2
 
 === name: 山崎流パックマン
 parent: その他
+side: either
 ply: max 6
 
 . . . . . . . . .
@@ -3274,6 +3437,7 @@ P . . P . . . . .
 
 === name: 一間飛車
 parent: その他
+side: ibisha
 visited: R 1 8
 
 . . . . . . . . .
@@ -3288,6 +3452,7 @@ visited: R 1 8
 
 === name: 一間飛車右穴熊
 parent: 一間飛車
+side: ibisha
 aliases: 一間飛車穴熊
 
 . . . . . . . . .
@@ -3305,6 +3470,8 @@ parent: 居飛車
 side: ibisha
 visited: S 9 7
 visited: S 7 7
+no_drop: true
+ply: max 40
 
 . . . . . . . . .
 . . . . . . . . .
@@ -3318,6 +3485,7 @@ visited: S 7 7
 
 === name: 九間飛車
 parent: その他
+side: furibisha
 visited: R 2 8
 
 . . . . . . . . .
@@ -3332,6 +3500,7 @@ R . . . . . . . .
 
 === name: 九間飛車左穴熊
 parent: 九間飛車
+side: furibisha
 
 . . . . . . . . .
 . . . . . . . . .
@@ -3345,6 +3514,7 @@ K . . . . . . . .
 
 === name: カメレオン戦法
 parent: その他
+side: ibisha
 
 . . . . . . . . .
 . . . . . . . b .
@@ -3359,6 +3529,7 @@ parent: その他
 === name: 玉頭銀
 finish: 5 6 > 4 5
 parent: その他
+side: furibisha
 
 . . . . . . . . .
 . . . . . . k b .
@@ -3373,19 +3544,25 @@ parent: その他
 === name: 角交換振り飛車
 parent: 振り飛車
 side: furibisha
+bishop_exchange: any
+no_drop: true
+ply: max 40
 
 . . . . . . . . .
-. . . . . . . +B .
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
+. ?R ?R ?R ?R . . . .
 . . . . . . . . .
 
 === name: GAVA角
 parent: その他
+side: either
+no_drop: true
+ply: max 40
 
 . . . . . . . . .
 . . . . . . . . .
@@ -3399,7 +3576,7 @@ parent: その他
 
 === name: 阪田流2手目△9四歩
 parent: 振り飛車
-side: furibisha
+side: either
 ply: 2
 
 . . . . . . . . .
@@ -3414,6 +3591,7 @@ ply: 2
 
 === name: 新米長玉
 parent: その他
+side: either
 ply: max 2
 
 . . . . . . . . .
@@ -3428,6 +3606,7 @@ ply: max 2
 
 === name: 稲庭戦法
 parent: その他
+side: either
 
 . . . . . . . . .
 . . . . . . . . .

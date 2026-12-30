@@ -62,7 +62,7 @@ export interface DefinitionFinishMove {
  */
 export type BishopExchange = 'self' | 'opponent' | 'any' | 'never'
 
-/** 定義が居飛車専用 / 振り飛車専用 / 両方かを区別するフラグ。戦法のみ意味を持つ。 */
+/** 居飛車 / 振り飛車 / どちらでもよい、の別。飛車の筋で決める。 */
 export type FormationSide = 'either' | 'ibisha' | 'furibisha'
 
 /** 囲い・戦法共通の定義 (位置ベースのパターンマッチ)。 */
@@ -71,6 +71,15 @@ export interface FormationDefinition {
   readonly aliases?: readonly string[]
   /** 親分類 (カニ囲い等)。親自身も定義として存在することがある。 */
   readonly parent?: string
+  /**
+   * 成立局面の自分の飛車の筋 (`side:`)。成っていない飛車だけを見る (龍は数えない)。
+   *
+   * - `ibisha` — 1〜4 筋に自分の飛車がある (定義視点。後手は回して 6〜9 筋)
+   * - `furibisha` — 5〜9 筋に自分の飛車がある (同じく後手は 1〜5 筋)
+   * - `either` と省略 — 問わない
+   *
+   * 親からは継がない。`noDrop` が見る升にも、狭さの比較 (order.ts) にも入らない。
+   */
   readonly side?: FormationSide
   /** 成立局面の相手の飛車の筋。指定なし・either は戦型を問わない。 */
   readonly opponentStyle?: FormationSide

@@ -139,6 +139,7 @@ mod tests {
             category: false,
             game_end: false,
             no_drop: false,
+            own_side: None,
             ply_eq: None,
             ply_min: None,
             ply_max: None,

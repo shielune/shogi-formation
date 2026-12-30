@@ -342,7 +342,10 @@ impl Member {
                 {
                     continue;
                 }
-                if plan.finish && !catalog.defs[plan.def as usize].finish_matches(side, m) {
+                // 最終手を縛る照合は指した側だけ (相手の手で升が揃っても候補に入る)
+                if plan.finish
+                    && (side != m.color || !catalog.defs[plan.def as usize].finish_matches(side, m))
+                {
                     continue;
                 }
                 // 升の照合は数え上げで済んでいる

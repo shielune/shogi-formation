@@ -10,7 +10,7 @@
 import { Color, type ImmutablePosition, type Move, type PieceType, Square } from 'tsshogi'
 import type { MoveHistory } from './move-history.ts'
 import { positionOnlyHistory } from './position-history.ts'
-import { opponentRookRequirement } from './opponent-style.ts'
+import { opponentRookRequirement, ownRookRequirement } from './opponent-style.ts'
 import { orderDetections } from './order.ts'
 import { isHistoryRequirement, rotate } from './requirements.ts'
 import type { DetectedDefinition, FormationDefinition, DefinitionFinishCapture } from './definition.ts'
@@ -138,6 +138,8 @@ export function matchesDefinition(
   if (!definition.placements.every((req) => req.isSatisfiedBy(position, side, history))) return false
   const rook = opponentRookRequirement(definition.opponentStyle)
   if (rook !== undefined && !rook.isSatisfiedBy(position, side)) return false
+  const ownRook = ownRookRequirement(definition.side)
+  if (ownRook !== undefined && !ownRook.isSatisfiedBy(position, side)) return false
   if (definition.noDrop === true) {
     if (history === undefined) return false
     if (usesDroppedPiece(definition, side, history)) return false

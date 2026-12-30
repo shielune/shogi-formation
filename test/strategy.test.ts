@@ -10,8 +10,9 @@ import {
 } from '../src/strategy.ts'
 
 /**
- * 実戦の序盤 30 手。先手が四間飛車から雁木に組み替え、後手が袖飛車に振る。
+ * 実戦の序盤 30 手。先手はノーマル四間飛車 (▲6七銀型)、後手が袖飛車に振る。
  * 5 手目の▲6八飛で四間飛車、28 手目の△7二飛で袖飛車が成立する。
+ * 21 手目の▲6七銀は雁木と同じ歩と銀の並びだが、飛車が 6 八なので雁木ではない。
  */
 const MOVES =
   '7g7f 3c3d 6g6f 8c8d 2h6h 8d8e 8h7g 7a6b 7i7h 6a5b 5i4h 5a4b 1g1f 4b3b 1f1e 5c5d 3i3h 3a4b 4h3i 4b5c 7h6g 7c7d 3i2h 7d7e 6h7h 7e7f 6g7f 8b7b 7g8h 5c6d'
@@ -57,28 +58,45 @@ describe('定義', () => {
 })
 
 describe('detectStrategies', () => {
-  /** 雁木が組み上がった 21 手目の局面。盤の形だけで立つ戦法の見本。 */
-  const GANGI = MOVES.split(' ').slice(0, 21).join(' ')
+  /** 後手の中原流急戦矢倉が組み上がった 24 手目の局面。盤の形だけで立つ戦法の見本。 */
+  const NAKAHARA =
+    '7g7f 8c8d 7i6h 8d8e 6h7g 7a6b 6i7h 4a3b 2g2f 5c5d 2f2e 6b5c 4i5h 6a5b 3i4h 5a4a 6g6f 7c7d 5g5f 6c6d 5i6i 3c3d 8h7i 5b6c'
+
+  /** ノーマル四間飛車が▲6七銀と上がった 21 手目の局面。 */
+  const SHIKEN_21 = MOVES.split(' ').slice(0, 21).join(' ')
 
   test('局面から戦法を検出する', () => {
-    const { record } = play(GANGI)
-    expect(names(detectStrategies(record.position))).toEqual(['雁木戦法/black'])
+    const { record } = play(NAKAHARA)
+    expect(names(detectStrategies(record.position))).toEqual(['中原流急戦矢倉/white'])
   })
 
   test('陣営を指定すると片側だけ返す', () => {
-    const { record } = play(GANGI)
-    expect(detectStrategies(record.position, Color.BLACK)).toHaveLength(1)
-    expect(detectStrategies(record.position, Color.WHITE)).toHaveLength(0)
+    const { record } = play(NAKAHARA)
+    expect(detectStrategies(record.position, Color.BLACK)).toHaveLength(0)
+    expect(detectStrategies(record.position, Color.WHITE)).toHaveLength(1)
+  })
+
+  test('side: の飛車の筋は局面照合でも求める', () => {
+    // 同じ形のまま飛車だけ 5 二に回すと、居飛車の戦法ではなくなる
+    const swung = play(`${NAKAHARA} 3g3f 8b5b`).record.position
+    expect(names(detectStrategies(swung))).not.toContain('中原流急戦矢倉/white')
+    // 4 筋側 (後手から見た 1〜4 筋) に居る間は成立したまま
+    const right = play(`${NAKAHARA} 3g3f 8b6b`).record.position
+    expect(names(detectStrategies(right))).toContain('中原流急戦矢倉/white')
+  })
+
+  test('四間飛車の▲6七銀型を雁木と取り違えない', () => {
+    expect(names(detectStrategies(play(SHIKEN_21).record.position))).toEqual([])
   })
 
   test('最終手や手数に条件を持つ戦法は局面だけでは検出できない', () => {
-    const { record, history } = play(GANGI)
+    const { record, history } = play(SHIKEN_21)
     // 四間飛車は「2 八から 6 八へ振った手」が要件なので、局面照合では立たない。
     // 履歴を渡しても同じで、この手を見るには recordStrategies が要る
     expect(names(detectStrategies(record.position, undefined, history))).not.toContain(
       '四間飛車/black',
     )
-    expect(namesAt(recordStrategies(play(GANGI).moves))).toContain('四間飛車/black@5')
+    expect(namesAt(recordStrategies(play(SHIKEN_21).moves))).toContain('四間飛車/black@5')
   })
 })
 
@@ -88,7 +106,6 @@ describe('recordStrategies', () => {
     // 分類の節 (振り飛車・居飛車・その他) は既定では返らない
     expect(namesAt(recordStrategies(moves))).toEqual([
       '四間飛車/black@5',
-      '雁木戦法/black@21',
       'ノーマル四間飛車/black@23',
       '袖飛車/white@28',
     ])

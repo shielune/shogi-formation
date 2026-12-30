@@ -137,7 +137,7 @@ describe('encodeDefinitions', () => {
       7,
       0,
     ])
-    expect(FORMAT_VERSION).toBe(1)
+    expect(FORMAT_VERSION).toBe(2)
     expect([...encodeDefinitions([])]).toEqual([FORMAT_VERSION, 0, 0])
   })
 
@@ -218,6 +218,29 @@ describe('encodeDefinitions', () => {
         plyMax: 3,
       }),
     ).toEqual([63, 1, 2, 3])
+  })
+
+  test('自飛車の筋は flags の bit6・bit7。要件の数は変わらない', () => {
+    const flagsOf = (extra: Partial<FormationDefinition>): number | undefined =>
+      body({ name: 'x', placements: [], ...extra })[1]
+    expect(flagsOf({ side: 'either' })).toBe(0)
+    expect(flagsOf({ side: 'ibisha' })).toBe(64)
+    expect(flagsOf({ side: 'furibisha' })).toBe(128)
+    const all: Partial<FormationDefinition> = {
+      category: true,
+      evaluateAtGameEnd: true,
+      noDrop: true,
+      plyEq: 1,
+      plyMin: 2,
+      plyMax: 3,
+    }
+    expect(flagsOf({ ...all, side: 'ibisha' })).toBe(127)
+    expect(flagsOf({ ...all, side: 'furibisha' })).toBe(191)
+    const placements = [new PiecePlacement(5, 9, PieceType.KING)]
+    for (const side of ['either', 'ibisha', 'furibisha'] as const) {
+      const { definitions } = decode(encodeDefinitions([{ name: 'x', side, placements }]))
+      expect(definitions[0]?.placements).toEqual([[1, 5, 9, 7, 0]])
+    }
   })
 
   test('角交換の番号', () => {
@@ -326,6 +349,7 @@ describe('encodeDefinitions', () => {
     reject({ name: '端数の手数', plyMin: 1.5, placements: [] })
     reject({ name: '負の手数', plyEq: -1, placements: [] })
     reject({ name: '端数の枚数', placements: [new HandPiece(PieceType.PAWN, 0.5)] })
+    reject({ name: '知らない陣営', side: 'invalid' as 'ibisha', placements: [] })
     reject({ name: '知らない角交換', bishopExchange: 'both' as 'any', placements: [] })
     reject({ name: '最終手の升の外', finishMoves: [{ to: { file: 5, rank: 0 } }], placements: [] })
     reject({

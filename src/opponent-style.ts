@@ -15,8 +15,27 @@ const rangingRook = new PieceInSquares(
   Color.WHITE,
 )
 
+// 自分の飛車の初期位置は2八。1〜4筋が居飛車、5〜9筋が振り飛車。
+const ownStaticRook = new PieceInSquares(
+  Square.all.filter((sq) => sq.file <= 4),
+  [PieceType.ROOK],
+  Color.BLACK,
+)
+const ownRangingRook = new PieceInSquares(
+  Square.all.filter((sq) => sq.file >= 5),
+  [PieceType.ROOK],
+  Color.BLACK,
+)
+
 export function opponentRookRequirement(style?: FormationSide): PieceInSquares | undefined {
   if (style === 'ibisha') return staticRook
   if (style === 'furibisha') return rangingRook
+  return undefined
+}
+
+/** `side:` が求める自分の飛車の筋。`no_drop:` が見る升 (placements) には含めない。 */
+export function ownRookRequirement(side?: FormationSide): PieceInSquares | undefined {
+  if (side === 'ibisha') return ownStaticRook
+  if (side === 'furibisha') return ownRangingRook
   return undefined
 }
