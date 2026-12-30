@@ -929,6 +929,121 @@ mod ordering {
         }
     }
 
+    /// 後手は飛車を往復させるだけにして、先手の手順を並べる
+    fn play_black(usis: &str) -> Played {
+        let idle = ["8b7b", "7b8b"].into_iter().cycle();
+        let moves: Vec<&str> = usis
+            .split_whitespace()
+            .zip(idle)
+            .flat_map(|(own, reply)| [own, reply])
+            .collect();
+        play(&moves[..moves.len() - 1].join(" "))
+    }
+
+    /// 左の矢倉か雁木を組み終えてから振っても、中飛車のほかは振り飛車と言わない
+    #[test]
+    fn a_completed_yagura_or_gangi_blocks_ranging_rooks_except_nakabisha() {
+        for (castle, ply, shape, swings) in [
+            (
+                "金矢倉",
+                25,
+                "7g7f 6g6f 7i6h 6h7g 6i7h 5g5f 4i5h 5h6g 8h7i 7i4f 5i6i 6i7i 7i8h",
+                [
+                    ("中飛車", "2h5h"),
+                    ("四間飛車", "2h6h"),
+                    ("三間飛車", "7h7i 2h7h"),
+                    ("向かい飛車", "8h9h 7h7i 2h8h"),
+                    ("早石田", "7h7i 7f7e 2h7h"),
+                ],
+            ),
+            (
+                "オールド雁木",
+                19,
+                "7g7f 6g6f 7i6h 6h6g 5g5f 3i4h 4h5g 6i7h 4i5h 5i6i",
+                [
+                    ("中飛車", "5h5i 2h5h"),
+                    ("四間飛車", "5h5i 2h6h"),
+                    ("三間飛車", "5h5i 7h7i 2h7h"),
+                    ("向かい飛車", "5h5i 8h7g 7h7i 2h8h"),
+                    ("早石田", "5h5i 7h7i 7f7e 2h7h"),
+                ],
+            ),
+        ] {
+            for (name, swing) in swings {
+                let usis = format!("{shape} {swing}");
+                let last = usis.split(' ').count() as u16 * 2 - 1;
+                let played = play_black(&usis);
+                assert_eq!(played.ply(castle, BLACK), Some(ply), "{castle} {name}");
+                let expected = (name == "中飛車").then_some(last);
+                assert_eq!(played.ply(name, BLACK), expected, "{castle} {name}");
+            }
+        }
+    }
+
+    /// 囲いより先に振っていれば、あとから矢倉に組んでも振り飛車のまま
+    #[test]
+    fn a_ranging_rook_before_the_yagura_castle_is_kept() {
+        let played = play_black(
+            "2h6h 6h2h 7g7f 6g6f 7i6h 6h7g 6i7h 5g5f 4i5h 5h6g 8h7i 7i4f 5i6i 6i7i 7i8h",
+        );
+        assert_eq!(played.ply("四間飛車", BLACK), Some(1));
+        assert_eq!(played.ply("金矢倉", BLACK), Some(29));
+    }
+
+    /// 右矢倉は相振り飛車の囲いなので、振り飛車を止めない
+    #[test]
+    fn a_completed_right_yagura_does_not_block_ranging_rooks() {
+        let shape = "3g3f 3i3h 3h3g 4i3h 2h1h 5i4h 4h3i 3i2h 2h3i 3i4i 3h3i 1h2h";
+        for (name, swing) in [
+            ("中飛車", "2h5h"),
+            ("四間飛車", "2h6h"),
+            ("三間飛車", "2h7h"),
+            ("向かい飛車", "7g7f 8h7g 2h8h"),
+        ] {
+            let usis = format!("{shape} {swing}");
+            let last = usis.split(' ').count() as u16 * 2 - 1;
+            let played = play_black(&usis);
+            assert_eq!(played.ply("右矢倉", BLACK), Some(15), "{name}");
+            assert_eq!(played.ply(name, BLACK), Some(last), "{name}");
+        }
+    }
+
+    /// 親を待たずに成立する振り飛車の定義にも、同じ囲いがすべて並んでいること。
+    /// `excludes:` があると棋譜の無い局面では判定できなくなるので、7 万局で囲いの後に一度も
+    /// 出ていない ノーマル三間飛車・菅井流三間飛車・楠本式石田流・穴角向かい飛車 には付けない
+    #[test]
+    fn ranging_rooks_exclude_every_left_yagura_and_gangi() {
+        let castles: Vec<&str> = (catalogs().castles.catalog.entries.iter())
+            .map(EntryIR::name)
+            .filter(|name| name.contains("矢倉") || name.contains("雁木"))
+            .filter(|name| *name != "右矢倉")
+            .collect();
+        assert_eq!(castles.len(), 26);
+        for name in [
+            "四間飛車",
+            "三間飛車",
+            "向かい飛車",
+            "ウソ矢倉",
+            "石田流",
+            "石田流本組み",
+            "早石田",
+            "ダイレクト向かい飛車",
+            "高田流左玉",
+            "陽動振り飛車",
+            "角交換振り飛車",
+        ] {
+            let excluded: Vec<&str> = (formation(CatalogKind::Strategy, name).excludes.iter())
+                .filter(|r| r.kind == CatalogKind::Castle)
+                .map(|r| r.target.as_str())
+                .collect();
+            assert_eq!(excluded, castles, "{name}");
+        }
+        for name in ["中飛車", "矢倉中飛車"] {
+            let excludes = &formation(CatalogKind::Strategy, name).excludes;
+            assert!(excludes.is_empty(), "{name}");
+        }
+    }
+
     /// 居玉のままでもよいが、2 枚目の金は左に、玉は右へ囲わないこと
     #[test]
     fn gangi_needs_the_second_gold_and_no_king_on_the_right() {
