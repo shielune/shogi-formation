@@ -82,6 +82,17 @@ fn play(usis: &str) -> Played {
     Played(scan)
 }
 
+/// 後手は飛車を往復させるだけにして、先手の手順を並べる
+fn play_black(usis: &str) -> Played {
+    let idle = ["8b7b", "7b8b"].into_iter().cycle();
+    let moves: Vec<&str> = usis
+        .split_whitespace()
+        .zip(idle)
+        .flat_map(|(own, reply)| [own, reply])
+        .collect();
+    play(&moves[..moves.len() - 1].join(" "))
+}
+
 impl Played {
     fn catalog(&self, kind: CatalogKind) -> &CatalogScan {
         match kind {
@@ -929,17 +940,6 @@ mod ordering {
         }
     }
 
-    /// 後手は飛車を往復させるだけにして、先手の手順を並べる
-    fn play_black(usis: &str) -> Played {
-        let idle = ["8b7b", "7b8b"].into_iter().cycle();
-        let moves: Vec<&str> = usis
-            .split_whitespace()
-            .zip(idle)
-            .flat_map(|(own, reply)| [own, reply])
-            .collect();
-        play(&moves[..moves.len() - 1].join(" "))
-    }
-
     /// 左の矢倉か雁木を組み終えてから振っても、中飛車のほかは振り飛車と言わない
     #[test]
     fn a_completed_yagura_or_gangi_blocks_ranging_rooks_except_nakabisha() {
@@ -1114,5 +1114,53 @@ mod ordering {
         let scan = engine.scan_game(&usis, ScanOptions::default());
         assert_eq!(scan.legal_plies, 2);
         assert!(scan.strategies.events.is_empty());
+    }
+}
+
+/// `finish:` を付けた定義。形が揃っても、決まった手で組み上がったときだけ成立する
+mod finishes {
+    use super::*;
+
+    #[test]
+    fn kata_mino_fires_when_the_silver_or_the_king_arrives() {
+        for usis in ["2h6h 5i4h 4h3h 3h2h 3i3h", "2h6h 5i4h 3i3h 4h3i 3i2h"] {
+            assert_eq!(play_black(usis).ply("片美濃囲い", BLACK), Some(9), "{usis}");
+        }
+    }
+
+    /// 58 の金が離れると片美濃囲いの形に戻るが、組んだのではなく崩れた、または進んだ形
+    #[test]
+    fn kata_mino_does_not_fire_when_the_gold_leaves_mino() {
+        let mino = "2h6h 5i4h 4h3h 6i5h 3h2h 3i3h";
+        for (rest, castle) in [("5h5i", "美濃囲い"), ("4g4f 5h4g", "高美濃囲い")] {
+            let played = play_black(&format!("{mino} {rest}"));
+            assert_eq!(played.ply("美濃囲い", BLACK), Some(11), "{rest}");
+            assert_eq!(played.ply("片美濃囲い", BLACK), None, "{rest}");
+            assert_eq!(played.castle(BLACK), Some(castle), "{rest}");
+        }
+    }
+
+    /// 後手は 34歩・44歩・33角 の形にして、あとは飛車を往復させる
+    #[test]
+    fn left_silver_kyusen_starts_with_the_pawn_push() {
+        let shape = "7g7f 3c3d 5i6h 4c4d 6h7h 2b3c 3i4h 8b7b 7i6h 7b8b 5g5f 8b7b 6h5g 7b8b";
+        let push = play(&format!("{shape} 5g4f 8b7b 3g3f 7b8b 3f3e"));
+        assert_eq!(push.ply("▲4六銀左急戦", BLACK), Some(19));
+        let silver = play(&format!("{shape} 3g3f 8b7b 3f3e 7b8b 5g4f"));
+        assert_eq!(silver.ply("▲4六銀左急戦", BLACK), None);
+    }
+
+    #[test]
+    fn mukai_bisha_is_a_swing_along_the_rank() {
+        for (usis, ply) in [
+            ("7g7f 8h7g 2h8h", Some(5)),
+            ("7g7f 8h7g 2h6h 6h8h", Some(7)),
+            ("7g7f 8h7g 2h7h 7h8h", Some(7)),
+            ("7g7f 8h7g 2h5h 5h8h", Some(7)),
+            // 98 から戻った飛車は振ったのではない
+            ("7g7f 8h7g 2h9h 9h8h", None),
+        ] {
+            assert_eq!(play_black(usis).ply("向かい飛車", BLACK), ply, "{usis}");
+        }
     }
 }
