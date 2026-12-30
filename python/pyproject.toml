@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tsshogi-detect"
+version = "0.9.0"
+description = "Shogi castle and strategy detection (DSL v2), backed by the tsshogi-detect Rust core"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.setuptools]
+packages = ["tsshogi_detect"]
+
+[tool.setuptools.package-data]
+tsshogi_detect = ["py.typed", "*.dylib", "*.so", "*.dll"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+# The definitions and the expected names are Japanese.
+ignore = ["RUF001", "RUF002", "RUF003"]
