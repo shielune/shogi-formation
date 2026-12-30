@@ -108,6 +108,8 @@ pub mod history;
 pub mod plan;
 pub mod scan;
 pub mod sift;
+/// 定義 DSL v2 と、その走査器
+pub mod v2;
 
 /// 定義の符号の先頭に置く版 (src/wasm/encode.ts の FORMAT_VERSION)
 pub const FORMAT_VERSION: i32 = 2;

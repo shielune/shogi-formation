@@ -274,7 +274,7 @@ impl Flips {
     /// 一時の `(番号, 照合)` の配列は作らない (数十万件になり、WASM の線形メモリは縮まないので
     /// 一度膨らむとワーカの数だけ居座る)。同じ列挙を 2 回回し、1 回目で個数を数え、
     /// 2 回目で詰める。
-    fn build<'a>(checks: impl Iterator<Item = &'a [(u8, u32)]> + Clone) -> Flips {
+    pub(crate) fn build<'a>(checks: impl Iterator<Item = &'a [(u8, u32)]> + Clone) -> Flips {
         let buckets = 81 * CELL_KINDS * CELL_KINDS;
         // 変わり方 (升, 前の中身, 後の中身) のうち、その照合の成り立ちが変わるものを列挙する
         let each = |visit: &mut dyn FnMut(usize, bool, u16)| {

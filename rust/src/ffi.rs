@@ -28,7 +28,7 @@ const ALIGN: usize = 8;
 /// # Safety
 ///
 /// `len` が 0 でなければ、`ptr` から `len` バイトが読めること
-unsafe fn bytes<'a>(ptr: *const u8, len: usize) -> Option<&'a [u8]> {
+pub(crate) unsafe fn bytes<'a>(ptr: *const u8, len: usize) -> Option<&'a [u8]> {
     if len == 0 {
         Some(&[])
     } else if ptr.is_null() {
