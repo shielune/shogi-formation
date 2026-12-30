@@ -990,7 +990,8 @@ mod ordering {
         assert_eq!(played.ply("金矢倉", BLACK), Some(29));
     }
 
-    /// 右矢倉は相振り飛車の囲いなので、振り飛車を止めない
+    /// 右矢倉は相振り飛車の囲いなので、振り飛車を止めない。四間飛車と三間飛車はこの手順だと
+    /// 25 手目の振りになり、`ply: max 24` を超えるので付かない
     #[test]
     fn a_completed_right_yagura_does_not_block_ranging_rooks() {
         let shape = "3g3f 3i3h 3h3g 4i3h 2h1h 5i4h 4h3i 3i2h 2h3i 3i4i 3h3i 1h2h";
@@ -1004,7 +1005,8 @@ mod ordering {
             let last = usis.split(' ').count() as u16 * 2 - 1;
             let played = play_black(&usis);
             assert_eq!(played.ply("右矢倉", BLACK), Some(15), "{name}");
-            assert_eq!(played.ply(name, BLACK), Some(last), "{name}");
+            let capped = matches!(name, "四間飛車" | "三間飛車");
+            assert_eq!(played.ply(name, BLACK), (!capped).then_some(last), "{name}");
         }
     }
 
