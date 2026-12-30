@@ -4,7 +4,7 @@
 //! 別に書いてある。bit 32 の照合用の走査と game-end の判定はこちらを使う。
 
 use crate::FORMAT_VERSION;
-use crate::board::{BLACK, Move, NO_PIECE, Position, cell, cell_color, cell_type, square};
+use crate::board::{BLACK, Move, NO_PIECE, Position, ROOK, cell, cell_color, cell_type, square};
 use crate::history::HistoryView;
 
 /// 駒種 14 種の bit
@@ -205,6 +205,45 @@ impl Bishop {
     }
 }
 
+/// 自飛車の筋の指定 (`side:`)。成っていない飛車だけを見る (src/opponent-style.ts)
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OwnSide {
+    /// 1 から 4 筋
+    Ibisha,
+    /// 5 から 9 筋
+    Furibisha,
+}
+
+/// `file_lo` 筋から `file_hi` 筋までの全部の升 (定義視点)
+const fn files<const N: usize>(file_lo: u8, file_hi: u8) -> [u8; N] {
+    let mut out = [0u8; N];
+    let mut i = 0;
+    let mut file = file_lo;
+    while file <= file_hi {
+        let mut rank = 1;
+        while rank <= 9 {
+            out[i] = square(file, rank);
+            i += 1;
+            rank += 1;
+        }
+        file += 1;
+    }
+    out
+}
+
+const IBISHA_SQUARES: [u8; 36] = files(1, 4);
+const FURIBISHA_SQUARES: [u8; 45] = files(5, 9);
+
+impl OwnSide {
+    /// 飛車が居てよい升 (定義視点)
+    pub const fn squares(self) -> &'static [u8] {
+        match self {
+            OwnSide::Ibisha => &IBISHA_SQUARES,
+            OwnSide::Furibisha => &FURIBISHA_SQUARES,
+        }
+    }
+}
+
 /// 定義 1 件
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Def {
@@ -212,6 +251,8 @@ pub struct Def {
     pub category: bool,
     pub game_end: bool,
     pub no_drop: bool,
+    /// 自飛車の筋。noDrop が見る升 (`reqs`) とは別に持つ
+    pub own_side: Option<OwnSide>,
     pub ply_eq: Option<u32>,
     pub ply_min: Option<u32>,
     pub ply_max: Option<u32>,
@@ -277,6 +318,16 @@ impl Def {
     pub fn matches<H: HistoryView>(&self, pos: &Position, side: u8, h: &H) -> bool {
         if !self.reqs.iter().all(|req| req.holds(pos, side, h)) {
             return false;
+        }
+        if let Some(own_side) = self.own_side {
+            let rook = cell(side, ROOK);
+            if !own_side
+                .squares()
+                .iter()
+                .any(|&sq| pos.cells[rotate(sq, side) as usize] == rook)
+            {
+                return false;
+            }
         }
         if self.no_drop
             && self.reqs.iter().any(|req| {
@@ -448,7 +499,13 @@ impl Reader<'_> {
     fn def(&mut self, names: u32) -> Option<Def> {
         let last_name = names as i32 - 1;
         let name = self.int(0, last_name)? as u32;
-        let flags = self.int(0, 63)?;
+        let flags = self.int(0, 255)?;
+        let own_side = match flags & 192 {
+            0 => None,
+            64 => Some(OwnSide::Ibisha),
+            128 => Some(OwnSide::Furibisha),
+            _ => return None,
+        };
         let ply_eq = self.ply(flags & 8 != 0)?;
         let ply_min = self.ply(flags & 16 != 0)?;
         let ply_max = self.ply(flags & 32 != 0)?;
@@ -477,6 +534,7 @@ impl Reader<'_> {
             category: flags & 1 != 0,
             game_end: flags & 2 != 0,
             no_drop: flags & 4 != 0,
+            own_side,
             ply_eq,
             ply_min,
             ply_max,
@@ -509,7 +567,7 @@ pub fn decode(words: &[i32]) -> Option<Catalog> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::board::{BISHOP, GOLD, HORSE, KING, NO_SQUARE, PAWN, ROOK, SILVER, WHITE};
+    use crate::board::{BISHOP, DRAGON, GOLD, HORSE, KING, NO_SQUARE, PAWN, SILVER, WHITE};
     use crate::history::{Approx, History};
 
     /// 要件を持たない定義 1 件の符号
@@ -586,7 +644,10 @@ mod tests {
         // 無い手数に値がある
         assert!(decode(&one(0, [3, 0, 0], &[0, 0])).is_none());
         // 知らないフラグ
-        assert!(decode(&one(64, [0, 0, 0], &[0, 0])).is_none());
+        assert!(decode(&one(256, [0, 0, 0], &[0, 0])).is_none());
+        assert!(decode(&one(-1, [0, 0, 0], &[0, 0])).is_none());
+        // 自飛車の筋は片方まで
+        assert!(decode(&one(64 | 128, [0, 0, 0], &[0, 0])).is_none());
         // 升の外
         assert!(decode(&one(0, [0, 0, 0], &[0, 1, 3, 10, 5])).is_none());
         // from が片方だけ
@@ -601,6 +662,98 @@ mod tests {
         let mut words = one(0, [0, 0, 0], &[0, 0]);
         words[3] = 1;
         assert!(decode(&words).is_none());
+    }
+
+    #[test]
+    fn decodes_the_own_rook_side() {
+        let own_side = |flags: i32| {
+            let def = decode(&one(flags, [0, 0, 0], &[0, 0]))
+                .unwrap()
+                .defs
+                .remove(0);
+            assert_eq!(def.no_drop, flags & 4 != 0);
+            def.own_side
+        };
+        assert_eq!(own_side(0), None);
+        assert_eq!(own_side(64), Some(OwnSide::Ibisha));
+        assert_eq!(own_side(128), Some(OwnSide::Furibisha));
+        assert_eq!(own_side(64 | 4), Some(OwnSide::Ibisha));
+        assert_eq!(own_side(128 | 4), Some(OwnSide::Furibisha));
+        // 2 つの範囲で盤の全部の升をちょうど 1 度ずつ覆う
+        let mut all = [OwnSide::Ibisha.squares(), OwnSide::Furibisha.squares()].concat();
+        all.sort_unstable();
+        assert_eq!(all, (0..81).collect::<Vec<u8>>());
+    }
+
+    #[test]
+    fn own_side_looks_only_at_the_unpromoted_rook() {
+        let def = |own_side: OwnSide, no_drop: bool| {
+            let flags = match own_side {
+                OwnSide::Ibisha => 64,
+                OwnSide::Furibisha => 128,
+            };
+            let words = one(flags | if no_drop { 4 } else { 0 }, [0, 0, 0], &[0, 0]);
+            decode(&words).unwrap().defs.remove(0)
+        };
+        for side in [BLACK, WHITE] {
+            let hirate = Position::hirate();
+            let home = rotate(square(2, 8), side) as usize;
+            let rook = hirate.cells[home];
+            assert_eq!(rook, cell(side, ROOK));
+            // (飛車を置く筋, 居飛車か)
+            for file in 1..=9 {
+                for (piece, counts) in [(rook, true), (cell(side, DRAGON), false)] {
+                    let mut pos = hirate.clone();
+                    pos.cells[home] = 0;
+                    pos.cells[rotate(square(file, 5), side) as usize] = piece;
+                    let h = History::from_cells(&pos.cells);
+                    assert_eq!(
+                        def(OwnSide::Ibisha, false).matches(&pos, side, &h),
+                        counts && file <= 4
+                    );
+                    assert_eq!(
+                        def(OwnSide::Furibisha, false).matches(&pos, side, &h),
+                        counts && file >= 5
+                    );
+                }
+            }
+        }
+    }
+
+    /// 自飛車の側に打った駒が残っていても、noDrop は要件の升しか見ない
+    #[test]
+    fn no_drop_ignores_the_own_side_half() {
+        let mut pos = Position::hirate();
+        let mut h = History::from_cells(&pos.cells);
+        for (usi, ply) in [
+            (b"7g7f\0", 1),
+            (b"3c3d\0", 2),
+            (b"8h2b+", 3),
+            (b"3a2b\0", 4),
+            (b"B*4e\0", 5),
+            (b"B*6e\0", 6),
+        ] {
+            let m = pos.move_from_usi(usi).unwrap();
+            pos.do_move(&m);
+            h.record_move(&m, ply);
+        }
+        let mut def = decode(&one(64 | 4, [0, 0, 0], &[0, 0]))
+            .unwrap()
+            .defs
+            .remove(0);
+        for (side, sq) in [(BLACK, square(4, 5)), (WHITE, square(4, 5))] {
+            assert!(h.is_dropped(side, rotate(sq, side)));
+            assert!(def.matches(&pos, side, &h));
+        }
+        // 要件の升に打った駒が乗っていれば、これまでどおり落とす
+        def.reqs.push(Req::Piece {
+            sq: square(4, 5),
+            piece_type: BISHOP,
+            color: 0,
+        });
+        for side in [BLACK, WHITE] {
+            assert!(!def.matches(&pos, side, &h));
+        }
     }
 
     #[test]

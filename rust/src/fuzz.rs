@@ -3,10 +3,10 @@
 //! 成り立つものと成り立たないものが混ざる。
 
 use crate::board::{
-    BLACK, HAND_TYPES, KING, Move, NO_PIECE, Position, WHITE, cell_color, cell_type, file_of,
+    BLACK, HAND_TYPES, KING, Move, NO_PIECE, PAWN, Position, WHITE, cell_color, cell_type, file_of,
     rank_of,
 };
-use crate::defs::{Bishop, Capture, Catalog, Def, Finish, Req, rotate};
+use crate::defs::{Bishop, Capture, Catalog, Def, Finish, OwnSide, Req, rotate};
 use crate::scan::{FINAL_POSITION, MOVE_BYTES, NAIVE, Scanner, WITH_DROPPED, parse_output};
 
 /// xorshift64*
@@ -208,10 +208,9 @@ fn requirement(rng: &mut Rng, pos: &Position, side: u8) -> Req {
     }
 }
 
-/// 局面 `snap` の最後の手から最終手の指定を 1 つ
-fn finish(rng: &mut Rng, snap: &Snapshot) -> Finish {
+/// 局面 `snap` の最後の手から最終手の指定を 1 つ。升は `side` から見て書く
+fn finish(rng: &mut Rng, snap: &Snapshot, side: u8) -> Finish {
     let m = snap.last;
-    let side = m.color;
     let capture = match rng.below(5) {
         0 => None,
         1 => Some(Capture::Any),
@@ -268,12 +267,26 @@ fn random_catalog(rng: &mut Rng, snapshots: &[Snapshot]) -> Catalog {
                     snap.last.color ^ 1
                 }
             });
-            let reqs = (0..rng.below(6))
+            let mut reqs: Vec<Req> = (0..rng.below(6))
                 .map(|_| requirement(rng, pos, side))
                 .collect();
             let finish = match snap {
                 Some(snap) if rng.chance(20) => {
-                    (0..1 + rng.below(2)).map(|_| finish(rng, snap)).collect()
+                    // ときどき指していない側から見て作り、着いた駒も要件にする。相手の手で
+                    // 形も着地升も揃うが、指した側でないので成立してはならない
+                    let m = snap.last;
+                    let side = if rng.chance(75) { m.color } else { m.color ^ 1 };
+                    if rng.chance(50) {
+                        reqs.truncate(1);
+                        reqs.push(Req::Piece {
+                            sq: rotate(m.to, side),
+                            piece_type: cell_type(snap.pos.cells[m.to as usize]),
+                            color: side ^ m.color,
+                        });
+                    }
+                    (0..1 + rng.below(2))
+                        .map(|_| finish(rng, snap, side))
+                        .collect()
                 }
                 _ => Vec::new(),
             };
@@ -283,6 +296,11 @@ fn random_catalog(rng: &mut Rng, snapshots: &[Snapshot]) -> Catalog {
                 category: rng.chance(5),
                 game_end: rng.chance(10),
                 no_drop: rng.chance(15),
+                own_side: match rng.below(6) {
+                    0 => Some(OwnSide::Ibisha),
+                    1 => Some(OwnSide::Furibisha),
+                    _ => None,
+                },
                 ply_eq: (window && rng.chance(40)).then(|| ply_near(rng, ply)),
                 ply_min: (window && rng.chance(50)).then(|| ply_near(rng, ply)),
                 ply_max: (window && rng.chance(50)).then(|| ply_near(rng, ply) + rng.below(20)),
@@ -447,6 +465,50 @@ fn a_group_matches_separate_scanners() {
     assert!(found > 1_000, "only {found} detections");
 }
 
+/// 相手が指した手で形が揃い、着地升も重なる `finish:` は、両陣営を照らしても成立しない
+#[test]
+fn finish_belongs_to_the_mover() {
+    // 着地升 3四 に相手の歩。後手から見ると 7六 の先手の歩で、▲7六歩がちょうど揃える
+    let square = crate::board::square(3, 4);
+    for own_side in [None, Some(OwnSide::Ibisha)] {
+        let catalog = Catalog {
+            defs: vec![Def {
+                name: 0,
+                category: false,
+                game_end: false,
+                no_drop: false,
+                own_side,
+                ply_eq: None,
+                ply_min: None,
+                ply_max: None,
+                bishop: None,
+                gate_parent: None,
+                tier: 0,
+                finish: vec![Finish {
+                    to: square,
+                    from: None,
+                    drop: false,
+                    promote: false,
+                    capture: None,
+                }],
+                reqs: vec![Req::Piece {
+                    sq: square,
+                    piece_type: PAWN,
+                    color: 1,
+                }],
+            }],
+            names: 1,
+        };
+        let mut scanner = Scanner::new(catalog);
+        for options in [0, NAIVE] {
+            let mut out = Vec::new();
+            scanner.scan(b"7g7f\0", &[1], options, &mut out).unwrap();
+            let results = parse_output(&out, 1, options);
+            assert!(results[0].detections.is_empty(), "options {options}");
+        }
+    }
+}
+
 #[test]
 fn king_drops_keep_the_scan_consistent() {
     // 玉を打つ手を含む棋譜でも、盤の中身の数は崩れない
@@ -466,6 +528,7 @@ fn king_drops_keep_the_scan_consistent() {
             category: false,
             game_end: false,
             no_drop: false,
+            own_side: None,
             ply_eq: None,
             ply_min: None,
             ply_max: None,

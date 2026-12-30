@@ -7,6 +7,7 @@ import {
   AnyPiece,
   EmptySquare,
   NotOfPieces,
+  PieceAnywhere,
   PieceInSquares,
   PiecePlacement,
   PieceVisited,
@@ -18,11 +19,15 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '矢倉',
     parent: '居飛車',
     side: 'ibisha',
+    bishopExchange: 'never',
     placements: [
       new PiecePlacement(7, 6, PieceType.PAWN),
       new PiecePlacement(8, 7, PieceType.PAWN),
       new PiecePlacement(7, 7, PieceType.SILVER),
       new PiecePlacement(2, 8, PieceType.ROOK),
+      new PieceInSquares([{ file: 6, rank: 6 }, { file: 5, rank: 6 }], [PieceType.PAWN]),
+      new PieceInSquares([{ file: 6, rank: 7 }, { file: 7, rank: 8 }], [PieceType.GOLD]),
+      new PieceAnywhere(PieceType.BISHOP),
     ],
   },
   {
@@ -72,6 +77,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '脇システム',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new EmptySquare(5, 1),
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
@@ -90,6 +96,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '森下システム',
     parent: 'その他',
+    side: 'ibisha',
     plyMax: 29,
     finishMoves: [
       { from: { file: 7, rank: 9 }, to: { file: 6, rank: 8 } },
@@ -144,6 +151,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '四手角',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(2, 5, PieceType.PAWN),
       new PiecePlacement(2, 6, PieceType.BISHOP),
@@ -156,6 +164,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '雀刺し',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new EmptySquare(3, 5),
       new EmptySquare(4, 6),
@@ -250,6 +259,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '英春流かまいたち戦法',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(7, 6, PieceType.PAWN),
       new EmptySquare(6, 6),
@@ -284,8 +294,10 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '阿久津流急戦矢倉',
     parent: '居飛車',
     side: 'ibisha',
+    noDrop: true,
     placements: [
       new PiecePlacement(5, 5, PieceType.BISHOP),
+      new PiecePlacement(7, 6, PieceType.PAWN),
       new PiecePlacement(7, 8, PieceType.GOLD),
       new PiecePlacement(5, 8, PieceType.GOLD),
       new PiecePlacement(6, 9, PieceType.KING),
@@ -327,6 +339,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '屋敷流二枚銀',
     aliases: ['忍者銀', 'ニンニン戦法'],
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new AnyPiece(7, 6),
       new PiecePlacement(6, 6, PieceType.SILVER),
@@ -350,10 +363,14 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '雁木戦法',
     parent: '居飛車',
     side: 'ibisha',
+    bishopExchange: 'never',
     placements: [
       new PiecePlacement(7, 6, PieceType.PAWN),
       new PiecePlacement(6, 6, PieceType.PAWN),
+      new NotOfPieces(7, 7, [PieceType.SILVER]),
       new PiecePlacement(6, 7, PieceType.SILVER),
+      new PiecePlacement(7, 8, PieceType.GOLD),
+      new NotOfPieces(9, 9, [PieceType.KING]),
       new PiecePlacement(8, 9, PieceType.KNIGHT),
     ],
   },
@@ -390,6 +407,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '塚田スペシャル',
     parent: '相掛かり',
+    side: 'ibisha',
     placements: [
       new EmptySquare(7, 1),
       new PiecePlacement(3, 2, PieceType.GOLD, Color.WHITE),
@@ -425,6 +443,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '5手爆弾',
     parent: 'その他',
+    side: 'either',
     plyEq: 5,
     placements: [
       new PiecePlacement(2, 4, PieceType.PAWN),
@@ -434,6 +453,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '7手爆弾',
     parent: 'その他',
+    side: 'either',
     plyEq: 7,
     placements: [
       new PiecePlacement(3, 4, PieceType.PAWN, Color.WHITE),
@@ -446,6 +466,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '必笑ひっかけ戦法',
     aliases: ['原内流'],
     parent: '5手爆弾',
+    side: 'either',
     plyEq: 7,
     placements: [
       new PiecePlacement(2, 4, PieceType.PAWN, Color.WHITE),
@@ -456,6 +477,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'ノーガード戦法',
     parent: 'その他',
+    side: 'either',
     plyMax: 21,
     placements: [
       new PiecePlacement(5, 1, PieceType.KING, Color.WHITE),
@@ -508,6 +530,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '青野流',
     parent: '横歩取り',
+    side: 'ibisha',
     finishMoves: [
       { from: { file: 5, rank: 9 }, to: { file: 5, rank: 8 } },
     ],
@@ -527,6 +550,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '勇気流',
     parent: '横歩取り',
+    side: 'ibisha',
     finishMoves: [
       { from: { file: 5, rank: 9 }, to: { file: 6, rank: 8 } },
     ],
@@ -547,6 +571,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '竹部スペシャル',
     aliases: ['竹部流'],
     parent: '横歩取り',
+    side: 'ibisha',
     plyEq: 19,
     placements: [
       new PiecePlacement(3, 1, PieceType.SILVER, Color.WHITE),
@@ -563,6 +588,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '△3三角型空中戦法',
     parent: 'その他',
+    side: 'ibisha',
     finishMoves: [
       { from: { file: 8, rank: 8 }, to: { file: 7, rank: 7 } },
     ],
@@ -584,6 +610,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '中座飛車',
     aliases: ['△8五飛車戦法', '横歩取り△8五飛'],
     parent: '△3三角型空中戦法',
+    side: 'ibisha',
     plyEq: 20,
     placements: [
       new PiecePlacement(3, 1, PieceType.SILVER, Color.WHITE),
@@ -601,6 +628,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '△3三桂戦法',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 2, PieceType.GOLD, Color.WHITE),
       new PiecePlacement(2, 2, PieceType.BISHOP, Color.WHITE),
@@ -618,6 +646,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '中原飛車',
     parent: 'その他',
+    side: 'either',
     placements: [
       new EmptySquare(7, 6),
       new PiecePlacement(5, 6, PieceType.ROOK),
@@ -631,6 +660,8 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '袖飛車',
     parent: 'その他',
+    side: 'ibisha',
+    plyMax: 40,
     finishMoves: [
       { from: { file: 2, rank: 8 }, to: { file: 3, rank: 8 } },
     ],
@@ -642,6 +673,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '△7二飛亜急戦',
     parent: '袖飛車',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 2, PieceType.ROOK, Color.WHITE),
       new PiecePlacement(4, 3, PieceType.SILVER, Color.WHITE),
@@ -661,6 +693,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '森安流袖飛車穴熊',
     parent: 'その他',
+    side: 'ibisha',
     plyMax: 25,
     placements: [
       new PiecePlacement(3, 4, PieceType.PAWN, Color.WHITE),
@@ -682,6 +715,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '羽生式袖飛車',
     parent: 'その他',
+    side: 'ibisha',
     plyMax: 5,
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
@@ -695,6 +729,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '加藤流袖飛車',
     parent: '袖飛車',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(5, 2, PieceType.ROOK, Color.WHITE),
       new PiecePlacement(5, 7, PieceType.SILVER),
@@ -708,6 +743,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '棒玉袖飛車',
     parent: '袖飛車',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 7, PieceType.KING),
       new PiecePlacement(3, 8, PieceType.ROOK),
@@ -717,6 +753,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '初手▲3六歩戦法',
     parent: 'その他',
+    side: 'either',
     plyEq: 1,
     placements: [
       new PiecePlacement(3, 6, PieceType.PAWN),
@@ -725,6 +762,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '2手目△7四歩戦法',
     parent: 'その他',
+    side: 'either',
     plyEq: 2,
     placements: [
       new PiecePlacement(3, 6, PieceType.PAWN),
@@ -732,8 +770,9 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   },
   {
     name: '右四間飛車',
-    parent: '振り飛車',
-    side: 'furibisha',
+    parent: '居飛車',
+    side: 'ibisha',
+    plyMax: 40,
     finishMoves: [
       { from: { file: 2, rank: 8 }, to: { file: 4, rank: 8 } },
     ],
@@ -744,7 +783,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '右四間飛車急戦',
     parent: '右四間飛車',
-    side: 'furibisha',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(4, 2, PieceType.ROOK, Color.WHITE),
       new PiecePlacement(5, 6, PieceType.SILVER),
@@ -755,7 +794,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '右四間飛車左美濃',
     parent: '右四間飛車',
-    side: 'furibisha',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(6, 7, PieceType.PAWN),
       new PiecePlacement(7, 8, PieceType.SILVER),
@@ -769,7 +808,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '右四間飛車超急戦',
     parent: '右四間飛車',
-    side: 'furibisha',
+    side: 'ibisha',
     plyMax: 9,
     placements: [
       new EmptySquare(3, 1),
@@ -812,6 +851,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '角換わり腰掛け銀旧型',
     parent: '居飛車',
     side: 'ibisha',
+    bishopExchange: 'any',
     placements: [
       new PiecePlacement(5, 6, PieceType.SILVER),
       new PiecePlacement(5, 7, PieceType.PAWN),
@@ -824,6 +864,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '角換わり腰掛け銀',
     parent: '居飛車',
     side: 'ibisha',
+    bishopExchange: 'any',
     placements: [
       new PiecePlacement(5, 6, PieceType.SILVER),
       new PiecePlacement(5, 7, PieceType.PAWN),
@@ -846,6 +887,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '角換わり早繰り銀',
     parent: '居飛車',
     side: 'ibisha',
+    bishopExchange: 'any',
     placements: [
       new PiecePlacement(3, 2, PieceType.GOLD, Color.WHITE),
       new PiecePlacement(5, 3, PieceType.PAWN, Color.WHITE),
@@ -863,6 +905,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '木村定跡',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
       new PiecePlacement(5, 2, PieceType.GOLD, Color.WHITE),
@@ -886,6 +929,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '新ポンポン桂',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
       new PiecePlacement(3, 2, PieceType.GOLD, Color.WHITE),
@@ -906,6 +950,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '3手目▲7七角戦法',
     parent: 'その他',
+    side: 'either',
     plyEq: 3,
     placements: [
       new PiecePlacement(3, 4, PieceType.PAWN, Color.WHITE),
@@ -916,6 +961,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '4手目△3三角戦法',
     parent: 'その他',
+    side: 'either',
     plyEq: 4,
     placements: [
       new PiecePlacement(8, 4, PieceType.PAWN, Color.WHITE),
@@ -927,6 +973,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '筋違い角',
     parent: 'その他',
+    side: 'either',
     finishMoves: [
       { to: { file: 4, rank: 5 }, drop: true },
     ],
@@ -950,6 +997,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '相筋違い角',
     parent: 'その他',
+    side: 'either',
     placements: [
       new EmptySquare(7, 2),
       new EmptySquare(6, 2),
@@ -978,7 +1026,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '筋違い角阪田流',
     parent: '振り飛車',
-    side: 'furibisha',
+    side: 'either',
     plyMax: 11,
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
@@ -1010,6 +1058,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '筋違い角蟻地獄戦法',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 2, PieceType.GOLD, Color.WHITE),
       new PiecePlacement(3, 3, PieceType.SILVER, Color.WHITE),
@@ -1028,6 +1077,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'ゴリ違い角',
     parent: 'その他',
+    side: 'ibisha',
     plyMax: 13,
     placements: [
       new PiecePlacement(2, 4, PieceType.PAWN, Color.WHITE),
@@ -1042,6 +1092,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '引き角',
     parent: 'その他',
+    side: 'either',
     finishMoves: [
       { from: { file: 8, rank: 8 }, to: { file: 7, rank: 9 } },
     ],
@@ -1052,6 +1103,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '鳥刺し',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(5, 6, PieceType.PAWN),
       new PiecePlacement(7, 7, PieceType.PAWN),
@@ -1066,6 +1118,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '嬉野流',
     parent: 'その他',
+    side: 'either',
     plyMax: 2,
     finishMoves: [
       { from: { file: 7, rank: 9 }, to: { file: 6, rank: 8 } },
@@ -1077,6 +1130,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '新嬉野流',
     parent: '嬉野流',
+    side: 'ibisha',
     plyMax: 10,
     placements: [
       new PiecePlacement(7, 7, PieceType.PAWN),
@@ -1092,6 +1146,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '飯島流引き角戦法',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(8, 7, PieceType.PAWN),
       new PiecePlacement(7, 7, PieceType.PAWN),
@@ -1126,6 +1181,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'ドラゴンスペシャル',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new EmptySquare(2, 4),
       new EmptySquare(3, 5),
@@ -1144,6 +1200,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'クルクル角',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new EmptySquare(8, 6),
       new EmptySquare(9, 7),
@@ -1224,6 +1281,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '早繰り銀',
     parent: 'その他',
+    side: 'ibisha',
     finishMoves: [
       { from: { file: 3, rank: 7 }, to: { file: 4, rank: 6 } },
     ],
@@ -1238,6 +1296,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '極限早繰り銀',
     parent: '早繰り銀',
+    side: 'ibisha',
     plyMax: 16,
     placements: [
       new PiecePlacement(3, 4, PieceType.PAWN, Color.WHITE),
@@ -1252,6 +1311,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '△3三金型早繰り銀',
     parent: '角換わり早繰り銀',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
       new PiecePlacement(8, 5, PieceType.PAWN, Color.WHITE),
@@ -1266,7 +1326,6 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   },
   {
     name: '腰掛け銀',
-    parent: '居飛車',
     side: 'ibisha',
     finishMoves: [
       { from: { file: 4, rank: 7 }, to: { file: 5, rank: 6 } },
@@ -1280,6 +1339,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '鎖鎌銀',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new EmptySquare(5, 6),
       new PiecePlacement(4, 6, PieceType.PAWN),
@@ -1292,6 +1352,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'UFO銀',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 6, PieceType.SILVER),
       new PiecePlacement(3, 7, PieceType.PAWN),
@@ -1302,6 +1363,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '棒金',
     parent: 'その他',
+    side: 'ibisha',
     finishMoves: [
       { from: { file: 2, rank: 7 }, to: { file: 2, rank: 6 } },
     ],
@@ -1314,6 +1376,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'きｍきｍ金',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 2, PieceType.ROOK, Color.WHITE),
       new PiecePlacement(2, 2, PieceType.BISHOP, Color.WHITE),
@@ -1327,6 +1390,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '早繰り金',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(4, 6, PieceType.GOLD),
       new PiecePlacement(3, 6, PieceType.PAWN),
@@ -1338,6 +1402,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'ゴリラの右手',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(4, 6, PieceType.GOLD),
       new PiecePlacement(3, 7, PieceType.KNIGHT),
@@ -1348,6 +1413,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'UFO金',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 6, PieceType.GOLD),
       new PiecePlacement(3, 7, PieceType.PAWN),
@@ -1359,6 +1425,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '▲5七金戦法',
     aliases: ['▲4六金戦法', '金立ち戦法'],
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(5, 7, PieceType.GOLD),
       new PiecePlacement(7, 8, PieceType.KING),
@@ -1370,6 +1437,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'カニカニ金',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
       new EmptySquare(5, 5),
@@ -1387,6 +1455,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '▲4六銀右急戦',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 3, PieceType.BISHOP, Color.WHITE),
       new PiecePlacement(3, 4, PieceType.PAWN, Color.WHITE),
@@ -1405,6 +1474,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '▲4六銀左急戦',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 3, PieceType.BISHOP, Color.WHITE),
       new PiecePlacement(3, 4, PieceType.PAWN, Color.WHITE),
@@ -1422,6 +1492,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'エルモ急戦',
     parent: '居飛車',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 3, PieceType.BISHOP, Color.WHITE),
       new PiecePlacement(4, 4, PieceType.PAWN, Color.WHITE),
@@ -1445,6 +1516,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '山田定跡',
     aliases: ['美崎定跡'],
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(4, 2, PieceType.ROOK, Color.WHITE),
       new PiecePlacement(3, 2, PieceType.SILVER, Color.WHITE),
@@ -1467,6 +1539,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '鷺宮定跡',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(4, 2, PieceType.ROOK, Color.WHITE),
       new PiecePlacement(3, 2, PieceType.SILVER, Color.WHITE),
@@ -1483,6 +1556,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '▲4五歩早仕掛け',
     parent: 'その他',
+    side: 'ibisha',
     finishMoves: [
       { from: { file: 4, rank: 6 }, to: { file: 4, rank: 5 } },
     ],
@@ -1503,6 +1577,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '左美濃急戦',
     aliases: ['居角左美濃急戦'],
     parent: '居飛車',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(4, 4, PieceType.PAWN, Color.WHITE),
       new EmptySquare(5, 5),
@@ -1524,6 +1599,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: 'へなちょこ急戦',
     aliases: ['へな急'],
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 3, PieceType.BISHOP, Color.WHITE),
       new PiecePlacement(4, 4, PieceType.PAWN, Color.WHITE),
@@ -1546,6 +1622,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '玉頭位取り',
     parent: 'その他',
+    side: 'either',
     plyMax: 41,
     placements: [
       new PiecePlacement(7, 3, PieceType.PAWN, Color.WHITE),
@@ -1557,6 +1634,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '6筋位取り',
     parent: 'その他',
+    side: 'either',
     plyMax: 41,
     placements: [
       new PiecePlacement(6, 3, PieceType.PAWN, Color.WHITE),
@@ -1568,6 +1646,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '5筋位取り',
     parent: 'その他',
+    side: 'either',
     plyMax: 41,
     placements: [
       new PiecePlacement(5, 3, PieceType.PAWN, Color.WHITE),
@@ -1579,6 +1658,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'ショーダンオリジナル',
     parent: '5筋位取り',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(5, 5, PieceType.PAWN),
       new PiecePlacement(7, 6, PieceType.PAWN),
@@ -1597,6 +1677,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '銀雲雀',
     parent: '5筋位取り',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(5, 3, PieceType.PAWN, Color.WHITE),
       new EmptySquare(5, 4),
@@ -1617,6 +1698,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: 'ポンポン桂',
     aliases: ['富沢キック'],
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(2, 1, PieceType.KNIGHT, Color.WHITE),
       new PiecePlacement(4, 2, PieceType.ROOK, Color.WHITE),
@@ -1638,6 +1720,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '金無双急戦',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(5, 7, PieceType.SILVER),
       new PiecePlacement(8, 8, PieceType.BISHOP),
@@ -1650,6 +1733,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '△2三歩戦法',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 2, PieceType.GOLD, Color.WHITE),
       new PiecePlacement(2, 2, PieceType.BISHOP, Color.WHITE),
@@ -1669,6 +1753,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '△4五角戦法',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 2, PieceType.GOLD, Color.WHITE),
       new PiecePlacement(2, 2, PieceType.SILVER, Color.WHITE),
@@ -1686,6 +1771,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '対振り持久戦',
     parent: '居飛車',
+    side: 'ibisha',
     finishMoves: [
       { from: { file: 8, rank: 8 }, to: { file: 7, rank: 7 } },
       { from: { file: 6, rank: 8 }, to: { file: 7, rank: 8 } },
@@ -1699,6 +1785,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'へなちょこ持久戦',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(2, 2, PieceType.ROOK, Color.WHITE),
       new PiecePlacement(3, 3, PieceType.BISHOP, Color.WHITE),
@@ -1719,6 +1806,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '一直線穴熊',
     parent: '居飛車',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(7, 7, PieceType.BISHOP),
       new PiecePlacement(6, 7, PieceType.GOLD),
@@ -1734,6 +1822,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '2手目△6二銀戦法',
     parent: 'その他',
+    side: 'either',
     plyEq: 2,
     placements: [
       new PiecePlacement(4, 8, PieceType.SILVER),
@@ -1742,6 +1831,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '丸山ワクチン',
     parent: 'その他',
+    side: 'ibisha',
     plyMax: 11,
     placements: [
       new PiecePlacement(5, 1, PieceType.KING, Color.WHITE),
@@ -1761,6 +1851,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '超速▲3七銀',
     aliases: ['超速'],
     parent: 'その他',
+    side: 'ibisha',
     plyMax: 17,
     finishMoves: [
       { from: { file: 3, rank: 7 }, to: { file: 4, rank: 6 } },
@@ -1780,6 +1871,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '超急戦',
     parent: 'その他',
+    side: 'either',
     plyMax: 19,
     placements: [
       new PiecePlacement(5, 1, PieceType.KING, Color.WHITE),
@@ -1801,6 +1893,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '村田システム',
     parent: 'その他',
+    side: 'ibisha',
     plyMax: 15,
     placements: [
       new PiecePlacement(5, 6, PieceType.PAWN),
@@ -1820,6 +1913,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '新村田システム',
     parent: 'その他',
+    side: 'ibisha',
     plyMax: 30,
     placements: [
       new PiecePlacement(4, 6, PieceType.SILVER),
@@ -1837,6 +1931,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '右玉',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(4, 7, PieceType.SILVER),
       new PiecePlacement(3, 7, PieceType.KNIGHT),
@@ -1865,6 +1960,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '羽生流右玉',
     parent: '右玉',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(4, 7, PieceType.SILVER),
       new PiecePlacement(3, 7, PieceType.KNIGHT),
@@ -1910,6 +2006,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: 'リッチブリッジ',
     aliases: ['金銀橋'],
     parent: '雁木右玉',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(7, 6, PieceType.PAWN),
       new PiecePlacement(6, 6, PieceType.PAWN),
@@ -1931,6 +2028,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'ツノ銀型右玉',
     parent: '右玉',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(6, 7, PieceType.SILVER),
       new PiecePlacement(4, 7, PieceType.SILVER),
@@ -1944,6 +2042,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '三段右玉',
     parent: '右玉',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(4, 6, PieceType.PAWN),
       new PiecePlacement(3, 6, PieceType.PAWN),
@@ -1957,6 +2056,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '清野流岐阜戦法',
     parent: '右玉',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(6, 5, PieceType.PAWN),
       new PiecePlacement(6, 6, PieceType.SILVER),
@@ -1975,6 +2075,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '間宮久夢流',
     parent: '右玉',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(4, 5, PieceType.PAWN),
       new PiecePlacement(2, 5, PieceType.PAWN),
@@ -1988,6 +2089,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '風車',
     parent: '右玉',
+    side: 'either',
     placements: [
       new PiecePlacement(7, 6, PieceType.PAWN),
       new PiecePlacement(6, 6, PieceType.PAWN),
@@ -2009,6 +2111,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '新風車',
     parent: '風車',
+    side: 'either',
     placements: [
       new PiecePlacement(7, 6, PieceType.PAWN),
       new PiecePlacement(6, 6, PieceType.PAWN),
@@ -2028,6 +2131,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'アヒル戦法',
     parent: 'その他',
+    side: 'either',
     placements: [
       new PiecePlacement(6, 8, PieceType.SILVER),
       new PiecePlacement(5, 8, PieceType.KING),
@@ -2039,6 +2143,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '裏アヒル戦法',
     parent: 'その他',
+    side: 'either',
     placements: [
       new PiecePlacement(7, 8, PieceType.SILVER),
       new PiecePlacement(5, 8, PieceType.KING),
@@ -2050,6 +2155,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'つくつくぼうし戦法',
     parent: 'その他',
+    side: 'either',
     placements: [
       new PiecePlacement(7, 5, PieceType.PAWN),
       new PiecePlacement(2, 5, PieceType.PAWN),
@@ -2061,6 +2167,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: 'ひねり飛車',
     aliases: ['縦歩取り', '児玉屋組'],
     parent: 'その他',
+    side: 'either',
     finishMoves: [
       { from: { file: 2, rank: 6 }, to: { file: 3, rank: 6 } },
     ],
@@ -2074,6 +2181,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '耀龍ひねり飛車',
     parent: 'ひねり飛車',
+    side: 'either',
     placements: [
       new PiecePlacement(3, 4, PieceType.PAWN, Color.WHITE),
       new PiecePlacement(3, 6, PieceType.ROOK),
@@ -2085,6 +2193,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'xaby角戦法',
     parent: '一手損角換わり',
+    side: 'ibisha',
     plyMax: 8,
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
@@ -2104,6 +2213,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '鏡の左早繰り銀',
     aliases: ['新xaby角戦法'],
     parent: '一手損角換わり',
+    side: 'ibisha',
     plyMax: 10,
     placements: [
       new EmptySquare(8, 2),
@@ -2133,6 +2243,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '目くらまし戦法',
     aliases: ['浮き浮き飛車戦法'],
     parent: 'その他',
+    side: 'ibisha',
     plyMax: 8,
     placements: [
       new PiecePlacement(3, 3, PieceType.BISHOP, Color.WHITE),
@@ -2146,6 +2257,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '地下鉄飛車',
     parent: 'その他',
+    side: 'either',
     placements: [
       new PiecePlacement(9, 9, PieceType.ROOK),
       new PieceVisited(3, 9, PieceType.ROOK),
@@ -2154,23 +2266,26 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   },
   {
     name: 'ウソ矢倉',
-    parent: '居飛車',
-    side: 'ibisha',
-    plyMax: 8,
+    parent: '振り飛車',
+    side: 'furibisha',
+    plyMax: 20,
+    finishMoves: [
+      { from: { file: 2, rank: 8 }, to: { file: 5, rank: 8 } },
+      { from: { file: 2, rank: 8 }, to: { file: 6, rank: 8 } },
+      { from: { file: 2, rank: 8 }, to: { file: 7, rank: 8 } },
+    ],
     placements: [
-      new PiecePlacement(8, 5, PieceType.PAWN, Color.WHITE),
       new PiecePlacement(7, 6, PieceType.PAWN),
       new PiecePlacement(6, 6, PieceType.PAWN),
       new PiecePlacement(8, 7, PieceType.PAWN),
       new PiecePlacement(7, 7, PieceType.SILVER),
-      new PiecePlacement(2, 7, PieceType.PAWN),
       new PiecePlacement(8, 8, PieceType.BISHOP),
-      new PiecePlacement(2, 8, PieceType.ROOK),
     ],
   },
   {
     name: 'きんとうん戦法',
     parent: 'その他',
+    side: 'ibisha',
     plyEq: 9,
     placements: [
       new PiecePlacement(3, 1, PieceType.SILVER, Color.WHITE),
@@ -2186,6 +2301,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '都成流△3一金',
     parent: 'その他',
+    side: 'ibisha',
     plyMax: 9,
     placements: [
       new PiecePlacement(3, 3, PieceType.PAWN, Color.WHITE),
@@ -2200,6 +2316,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '花村流名古屋戦法',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(3, 3, PieceType.BISHOP, Color.WHITE),
       new PiecePlacement(7, 5, PieceType.PAWN),
@@ -2221,6 +2338,9 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '腰掛け金',
     parent: 'その他',
+    side: 'either',
+    plyMax: 40,
+    noDrop: true,
     placements: [
       new PiecePlacement(5, 6, PieceType.GOLD),
       new PiecePlacement(4, 6, PieceType.PAWN),
@@ -2231,6 +2351,9 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '暴銀',
     parent: 'その他',
+    side: 'either',
+    plyMax: 40,
+    noDrop: true,
     placements: [
       new PiecePlacement(1, 1, PieceType.LANCE, Color.WHITE),
       new EmptySquare(1, 2),
@@ -2241,6 +2364,8 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '棒玉',
     parent: 'その他',
+    side: 'ibisha',
+    plyMax: 40,
     finishMoves: [
       { from: { file: 3, rank: 8 }, to: { file: 2, rank: 7 } },
     ],
@@ -2253,6 +2378,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '中飛車',
     parent: '振り飛車',
     side: 'furibisha',
+    plyMax: 40,
     finishMoves: [
       { from: { file: 2, rank: 8 }, to: { file: 5, rank: 8 } },
     ],
@@ -2413,6 +2539,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'タランチュラ戦法',
     parent: 'その他',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(3, 3, PieceType.KNIGHT, Color.WHITE),
       new PiecePlacement(2, 4, PieceType.HORSE, Color.WHITE),
@@ -2445,6 +2572,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '遠山流',
     parent: 'ゴキゲン中飛車',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(7, 6, PieceType.PAWN),
       new EmptySquare(5, 7),
@@ -2475,6 +2603,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: 'ヒラメ戦法',
     aliases: ['平目'],
     parent: 'その他',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(6, 8, PieceType.SILVER),
       new PiecePlacement(5, 8, PieceType.ROOK),
@@ -2487,6 +2616,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'カニカニ銀',
     parent: '原始中飛車',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(6, 6, PieceType.SILVER),
       new PiecePlacement(4, 6, PieceType.SILVER),
@@ -2504,6 +2634,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '四間飛車',
     parent: '振り飛車',
     side: 'furibisha',
+    plyMax: 40,
     finishMoves: [
       { from: { file: 2, rank: 8 }, to: { file: 6, rank: 8 } },
     ],
@@ -2609,6 +2740,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '室岡システム',
     parent: '四間飛車',
+    side: 'furibisha',
     placements: [
       new EmptySquare(1, 7),
       new PiecePlacement(6, 8, PieceType.ROOK),
@@ -2643,6 +2775,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: 'レグスペ',
     aliases: ['白色レグホンスペシャル'],
     parent: '四間飛車',
+    side: 'either',
     placements: [
       new PiecePlacement(3, 8, PieceType.GOLD),
       new PiecePlacement(2, 8, PieceType.SILVER),
@@ -2655,6 +2788,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'やばボーズ流',
     parent: '四間飛車',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
       new PiecePlacement(7, 6, PieceType.PAWN),
@@ -2672,6 +2806,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '錆刀戦法',
     aliases: ['宗歩四間飛車', '錆刀四間飛車'],
     parent: '四間飛車',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
       new EmptySquare(7, 3),
@@ -2710,6 +2845,8 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '魔界四間飛車',
     parent: '四間飛車',
     side: 'furibisha',
+    plyMax: 40,
+    noDrop: true,
     placements: [
       new PiecePlacement(7, 6, PieceType.GOLD),
       new PiecePlacement(6, 8, PieceType.ROOK),
@@ -2719,6 +2856,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '三間飛車',
     parent: '振り飛車',
     side: 'furibisha',
+    plyMax: 40,
     finishMoves: [
       { from: { file: 2, rank: 8 }, to: { file: 7, rank: 8 } },
     ],
@@ -2730,6 +2868,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '初手▲7八飛戦法',
     aliases: ['猫だまし戦法'],
     parent: '三間飛車',
+    side: 'furibisha',
     plyEq: 1,
     finishMoves: [
       { from: { file: 2, rank: 8 }, to: { file: 7, rank: 8 } },
@@ -2742,6 +2881,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '2手目△3二飛戦法',
     parent: '三間飛車',
+    side: 'furibisha',
     plyEq: 2,
     placements: [
       new PiecePlacement(7, 8, PieceType.ROOK),
@@ -2774,6 +2914,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '3→4→3戦法',
     parent: '三間飛車',
+    side: 'furibisha',
     plyEq: 12,
     placements: [
       new PiecePlacement(2, 2, PieceType.BISHOP, Color.WHITE),
@@ -2792,6 +2933,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '戸辺流4→3戦法',
     parent: '3→4→3戦法',
+    side: 'furibisha',
     plyEq: 10,
     placements: [
       new PiecePlacement(2, 2, PieceType.BISHOP, Color.WHITE),
@@ -2810,6 +2952,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '真部流',
     parent: '三間飛車',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(4, 6, PieceType.SILVER),
       new PiecePlacement(7, 7, PieceType.BISHOP),
@@ -2836,6 +2979,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '△3三飛戦法',
     parent: '三間飛車',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(7, 7, PieceType.ROOK),
       new PiecePlacement(6, 7, PieceType.PAWN),
@@ -2960,6 +3104,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: 'トマホーク',
     aliases: ['トマホーク三間飛車'],
     parent: '三間飛車',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(3, 3, PieceType.BISHOP, Color.WHITE),
       new PiecePlacement(1, 3, PieceType.PAWN, Color.WHITE),
@@ -3010,6 +3155,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '早石田',
     parent: '三間飛車',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(8, 3, PieceType.PAWN, Color.WHITE),
       new PiecePlacement(7, 5, PieceType.PAWN),
@@ -3019,6 +3165,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'ムリヤリ早石田',
     parent: '三間飛車',
+    side: 'furibisha',
     plyMax: 6,
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
@@ -3075,6 +3222,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '鈴木流早石田',
     parent: '三間飛車',
+    side: 'furibisha',
     plyEq: 13,
     placements: [
       new PiecePlacement(7, 4, PieceType.ROOK),
@@ -3085,6 +3233,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '久保流早石田',
     parent: '三間飛車',
+    side: 'furibisha',
     plyEq: 11,
     placements: [
       new PiecePlacement(7, 2, PieceType.GOLD, Color.WHITE),
@@ -3100,7 +3249,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '鬼殺し',
     parent: '三間飛車',
-    side: 'furibisha',
+    side: 'either',
     plyEq: 3,
     finishMoves: [
       { from: { file: 8, rank: 9 }, to: { file: 7, rank: 7 } },
@@ -3128,6 +3277,8 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '向かい飛車',
     parent: '振り飛車',
     side: 'furibisha',
+    plyMax: 60,
+    noDrop: true,
     placements: [
       new PiecePlacement(8, 8, PieceType.ROOK),
     ],
@@ -3135,7 +3286,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '逆棒銀',
     parent: '向かい飛車',
-    side: 'ibisha',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
       new EmptySquare(8, 3),
@@ -3228,6 +3379,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '高田流左玉',
     parent: '向かい飛車',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(7, 7, PieceType.KNIGHT),
       new PiecePlacement(7, 8, PieceType.KING),
@@ -3237,6 +3389,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '角頭歩戦法',
     parent: 'その他',
+    side: 'either',
     plyMax: 4,
     placements: [
       new PiecePlacement(3, 4, PieceType.PAWN, Color.WHITE),
@@ -3248,6 +3401,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '金沢流',
     parent: 'その他',
+    side: 'either',
     plyMax: 4,
     placements: [
       new PiecePlacement(2, 2, PieceType.BISHOP, Color.WHITE),
@@ -3258,6 +3412,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '菜々河流△4四角',
     parent: 'その他',
+    side: 'either',
     plyMax: 8,
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
@@ -3282,6 +3437,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '天彦流▲6六角',
     parent: 'その他',
+    side: 'either',
     plyMax: 3,
     placements: [
       new PiecePlacement(8, 2, PieceType.ROOK, Color.WHITE),
@@ -3308,6 +3464,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'ショーダンシステム',
     parent: '向かい飛車',
+    side: 'furibisha',
     plyMax: 45,
     placements: [
       new PiecePlacement(7, 6, PieceType.PAWN),
@@ -3334,6 +3491,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '英春流カメレオン',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(2, 5, PieceType.PAWN),
       new PiecePlacement(3, 6, PieceType.PAWN),
@@ -3350,6 +3508,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '鬼六流どっかん飛車',
     aliases: ['女殺しドッカン飛車', '鬼六流ドッカン飛車'],
     parent: '原始中飛車',
+    side: 'furibisha',
     plyMax: 19,
     placements: [
       new PiecePlacement(8, 6, PieceType.ROOK, Color.WHITE),
@@ -3378,6 +3537,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'Uターン飛車',
     parent: 'その他',
+    side: 'either',
     placements: [
       new PiecePlacement(2, 8, PieceType.ROOK),
       new PieceVisited(8, 8, PieceType.ROOK),
@@ -3389,6 +3549,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '穴角戦法',
     parent: 'その他',
+    side: 'either',
     finishMoves: [
       { from: { file: 8, rank: 8 }, to: { file: 9, rank: 9 } },
     ],
@@ -3412,6 +3573,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '初手▲7八銀戦法',
     parent: 'その他',
+    side: 'either',
     plyEq: 1,
     placements: [
       new PiecePlacement(7, 8, PieceType.SILVER),
@@ -3420,6 +3582,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '2手目△3二銀システム',
     parent: 'その他',
+    side: 'either',
     plyEq: 2,
     placements: [
       new PiecePlacement(7, 8, PieceType.SILVER),
@@ -3428,6 +3591,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'メイドシステム',
     parent: '初手▲7八銀戦法',
+    side: 'either',
     plyMax: 4,
     placements: [
       new PiecePlacement(7, 7, PieceType.PAWN),
@@ -3439,6 +3603,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'ネコ式タテ歩取り',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(2, 2, PieceType.BISHOP, Color.WHITE),
       new PiecePlacement(3, 3, PieceType.PAWN, Color.WHITE),
@@ -3474,6 +3639,9 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: 'たこ金戦法',
     aliases: ['対ひねり飛車たこ金戦法'],
     parent: 'その他',
+    side: 'either',
+    plyMax: 40,
+    noDrop: true,
     placements: [
       new PiecePlacement(6, 6, PieceType.GOLD),
       new PiecePlacement(8, 8, PieceType.BISHOP),
@@ -3483,6 +3651,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'ゴリゴリ金',
     parent: 'その他',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(6, 6, PieceType.GOLD),
       new PiecePlacement(7, 7, PieceType.KNIGHT),
@@ -3494,6 +3663,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'パックマン戦法',
     parent: 'その他',
+    side: 'either',
     plyEq: 2,
     placements: [
       new PiecePlacement(3, 4, PieceType.PAWN, Color.WHITE),
@@ -3503,6 +3673,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '山崎流パックマン',
     parent: 'その他',
+    side: 'either',
     plyMax: 6,
     placements: [
       new EmptySquare(7, 2),
@@ -3519,6 +3690,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '一間飛車',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(1, 5, PieceType.PAWN),
       new PiecePlacement(1, 6, PieceType.ROOK),
@@ -3531,6 +3703,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '一間飛車右穴熊',
     aliases: ['一間飛車穴熊'],
     parent: '一間飛車',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(1, 5, PieceType.PAWN),
       new PiecePlacement(1, 6, PieceType.ROOK),
@@ -3546,6 +3719,8 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '端棒銀',
     parent: '居飛車',
     side: 'ibisha',
+    plyMax: 40,
+    noDrop: true,
     placements: [
       new PiecePlacement(8, 6, PieceType.SILVER),
       new PiecePlacement(8, 7, PieceType.PAWN),
@@ -3556,6 +3731,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '九間飛車',
     parent: 'その他',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(9, 6, PieceType.PAWN),
       new PiecePlacement(9, 7, PieceType.LANCE),
@@ -3567,6 +3743,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '九間飛車左穴熊',
     parent: '九間飛車',
+    side: 'furibisha',
     placements: [
       new PiecePlacement(9, 6, PieceType.PAWN),
       new PiecePlacement(9, 7, PieceType.LANCE),
@@ -3579,6 +3756,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: 'カメレオン戦法',
     parent: 'その他',
+    side: 'ibisha',
     placements: [
       new PiecePlacement(2, 2, PieceType.BISHOP, Color.WHITE),
       new EmptySquare(3, 3),
@@ -3600,6 +3778,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '玉頭銀',
     parent: 'その他',
+    side: 'furibisha',
     finishMoves: [
       { from: { file: 5, rank: 6 }, to: { file: 4, rank: 5 } },
     ],
@@ -3621,13 +3800,19 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
     name: '角交換振り飛車',
     parent: '振り飛車',
     side: 'furibisha',
+    plyMax: 40,
+    noDrop: true,
+    bishopExchange: 'any',
     placements: [
-      new PiecePlacement(2, 2, PieceType.HORSE),
+      new PieceInSquares([{ file: 8, rank: 8 }, { file: 7, rank: 8 }, { file: 6, rank: 8 }, { file: 5, rank: 8 }], [PieceType.ROOK]),
     ],
   },
   {
     name: 'GAVA角',
     parent: 'その他',
+    side: 'either',
+    plyMax: 40,
+    noDrop: true,
     placements: [
       new EmptySquare(3, 7),
       new PiecePlacement(3, 8, PieceType.GOLD),
@@ -3637,7 +3822,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '阪田流2手目△9四歩',
     parent: '振り飛車',
-    side: 'furibisha',
+    side: 'either',
     plyEq: 2,
     placements: [
       new PiecePlacement(3, 4, PieceType.PAWN, Color.WHITE),
@@ -3647,6 +3832,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '新米長玉',
     parent: 'その他',
+    side: 'either',
     plyMax: 2,
     placements: [
       new PiecePlacement(4, 8, PieceType.KING),
@@ -3655,6 +3841,7 @@ export const KNOWN_STRATEGIES: readonly FormationDefinition[] = [
   {
     name: '稲庭戦法',
     parent: 'その他',
+    side: 'either',
     placements: [
       new PiecePlacement(9, 8, PieceType.GOLD),
       new PiecePlacement(7, 8, PieceType.KING),

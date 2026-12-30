@@ -7,7 +7,12 @@
  */
 
 import { Color, PieceType, pieceTypes } from 'tsshogi'
-import type { BishopExchange, DefinitionFinishMove, FormationDefinition } from '../definition.ts'
+import type {
+  BishopExchange,
+  DefinitionFinishMove,
+  FormationDefinition,
+  FormationSide,
+} from '../definition.ts'
 import { opponentRookRequirement } from '../opponent-style.ts'
 import { gateParents } from '../hierarchy.ts'
 import { definitionOrderTiers } from '../order.ts'
@@ -28,7 +33,7 @@ import {
 } from '../requirements.ts'
 
 /** 定義の符号の版。rust/src/lib.rs の FORMAT_VERSION と揃える。 */
-export const FORMAT_VERSION = 1
+export const FORMAT_VERSION = 2
 
 /** 走査の options の bit (lib.rs の「options の bit」)。 */
 export const SCAN_BITS = {
@@ -127,7 +132,7 @@ export function encodeDefinitions(definitions: readonly FormationDefinition[]): 
     const tier = tiers[index] ?? 0
     words.push(
       nameIds.get(definition.name) ?? 0,
-      flagsOf(definition),
+      flagsOf(definition) | ownSideFlag(definition.side, reject),
       definition.plyEq === undefined ? 0 : int(definition.plyEq, 'plyEq'),
       definition.plyMin === undefined ? 0 : int(definition.plyMin, 'plyMin'),
       definition.plyMax === undefined ? 0 : int(definition.plyMax, 'plyMax'),
@@ -281,6 +286,24 @@ function flagsOf(definition: FormationDefinition): number {
   if (definition.plyMin !== undefined) flags |= 16
   if (definition.plyMax !== undefined) flags |= 32
   return flags
+}
+
+/**
+ * 自飛車の筋 (`side:`) の bit。要件として並べると走査器が `noDrop` の升に数えてしまうので、
+ * flags で渡す。
+ */
+function ownSideFlag(side: FormationSide | undefined, reject: (reason: string) => never): number {
+  switch (side) {
+    case undefined:
+    case 'either':
+      return 0
+    case 'ibisha':
+      return 64
+    case 'furibisha':
+      return 128
+    default:
+      return reject(`unknown side ${String(side)}`)
+  }
 }
 
 /**

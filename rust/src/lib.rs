@@ -19,7 +19,9 @@
 //!
 //! 1. `nameId` — 名前ごとの番号 (0 以上、名前の数未満)。同じ名前は同じ番号 (一度きりの判定の鍵)
 //! 2. `flags` — bit0 category, bit1 evaluateAtGameEnd, bit2 noDrop,
-//!    bit3 plyEq あり, bit4 plyMin あり, bit5 plyMax あり
+//!    bit3 plyEq あり, bit4 plyMin あり, bit5 plyMax あり,
+//!    bit6 自飛車が 1 から 4 筋 (`side: ibisha`), bit7 自飛車が 5 から 9 筋 (`side: furibisha`)。
+//!    bit6 と bit7 は同時に立てられない。自飛車の筋は noDrop の対象の升には入らない
 //! 3. `plyEq`, `plyMin`, `plyMax` — 0 以上。flags に無いものは 0 でなければならない
 //! 4. `bishopExchange` — 0 無し, 1 self, 2 opponent, 3 any, 4 never
 //! 5. `gateParentNameId` — hierarchy.ts の gateParent が返す定義の nameId。無ければ -1
@@ -51,7 +53,7 @@
 //! file/rank は定義視点 (先手視点)。color は定義視点の絶対色で、0 が自陣、1 が相手陣。
 //!
 //! 版が違う、値が範囲の外にある (升は 1 から 9、駒種は 0 から 13、color は 0 か 1、mask は
-//! 下の 14 bit だけ、flags は下の 6 bit だけ、hand の minCount は i32 の最小値を除く)、
+//! 下の 14 bit だけ、flags は下の 8 bit だけで bit6 と bit7 は片方まで、hand の minCount は i32 の最小値を除く)、
 //! 語が足りないか余る、のどれかに当たれば compile は断る。
 //!
 //! 同じ名前の定義が複数あっても nameId は 1 つ。親を名前から定義に引くときに後の定義が
@@ -108,4 +110,4 @@ pub mod scan;
 pub mod sift;
 
 /// 定義の符号の先頭に置く版 (src/wasm/encode.ts の FORMAT_VERSION)
-pub const FORMAT_VERSION: i32 = 1;
+pub const FORMAT_VERSION: i32 = 2;

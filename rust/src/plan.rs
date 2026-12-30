@@ -8,7 +8,7 @@
 //! 載っていることにある。駒が動かずにいること、居玉、角交換をしないこと、持駒が減ること、
 //! 打った駒が残ることは、成り立たない側へしか動かない。
 
-use crate::board::{BLACK, DRAGON, HAND_TYPES, Position, WHITE, cell};
+use crate::board::{BLACK, DRAGON, HAND_TYPES, Position, ROOK, WHITE, cell};
 use crate::defs::{Bishop, Catalog, Def, Req, rotate};
 use crate::history::{History, HistoryView};
 
@@ -187,6 +187,17 @@ fn shape(def: &Def, side: u8, real: bool, hirate: &[u8; 81]) -> Shape {
                 }
             }
         }
+    }
+    // 自飛車の筋。noDrop が見る `own` には入れない
+    if let Some(own_side) = def.own_side {
+        extras.push(Extra::InSquares {
+            accept: accept(side, 1 << ROOK),
+            squares: own_side
+                .squares()
+                .iter()
+                .map(|&sq| rotate(sq, side))
+                .collect(),
+        });
     }
     checks.sort_unstable_by_key(|&(sq, _)| sq);
     checks.dedup_by(|later, kept| {

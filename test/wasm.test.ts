@@ -173,11 +173,25 @@ function crossCheck(
   }
 }
 
+/** 作り物に自飛車の筋を足したもの。noDrop・finish・手数などの組み合わせはそのまま引き継ぐ */
+const SIDED_DEFINITIONS: readonly FormationDefinition[] = [
+  ...SYNTHETIC_DEFINITIONS,
+  ...EDGE_DEFINITIONS,
+].flatMap((definition, index) =>
+  (['ibisha', 'furibisha'] as const).map((side) => ({
+    ...definition,
+    name: `${definition.name}/${side}`,
+    side,
+    noDrop: definition.noDrop === true || index % 2 === 0,
+  })),
+)
+
 const SETS: readonly { readonly name: string; readonly definitions: readonly FormationDefinition[] }[] =
   [
     { name: 'KNOWN_CASTLES', definitions: KNOWN_CASTLES },
     { name: 'KNOWN_STRATEGIES', definitions: KNOWN_STRATEGIES },
     { name: '作り物', definitions: [...SYNTHETIC_DEFINITIONS, ...EDGE_DEFINITIONS] },
+    { name: '自飛車の筋', definitions: SIDED_DEFINITIONS },
   ]
 
 describe.skipIf(!READY)('WASM の走査器と TS 版の突き合わせ', () => {
