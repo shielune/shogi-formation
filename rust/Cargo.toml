@@ -4,9 +4,9 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 
-# WASM として配る cdylib と、cargo test から呼ぶための rlib の両方を出す
+# WASM / C-ABI 用の cdylib、iOS XCFramework 用の staticlib、cargo test 用の rlib を出す
 [lib]
-crate-type = ["cdylib", "rlib"]
+crate-type = ["cdylib", "staticlib", "rlib"]
 
 [profile.release]
 lto = true
