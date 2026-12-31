@@ -11,9 +11,9 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 
-use tsshogi_detect_scan::board::{BLACK, WHITE};
-use tsshogi_detect_scan::scan::MOVE_BYTES;
-use tsshogi_detect_scan::v2::*;
+use shogi_formation::board::{BLACK, WHITE};
+use shogi_formation::scan::MOVE_BYTES;
+use shogi_formation::v2::*;
 
 const CASTLES: &str = include_str!("../../data/castles.v2.txt");
 const STRATEGIES: &str = include_str!("../../data/strategies.v2.txt");

@@ -1,8 +1,8 @@
-"""Definition DSL v2 of ``tsshogi-detect``, backed by the native Rust core.
+"""Definition DSL v2 of ``shogi-formation``, backed by the native Rust core.
 
 ::
 
-    from tsshogi_detect import V2Engine
+    from shogi_formation import V2Engine
 
     with V2Engine(castles, strategies) as engine:
         game = engine.scan_game(["2h6h", "3c3d"])

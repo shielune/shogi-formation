@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "tsshogi-detect",
+      "name": "shogi-formation",
       "devDependencies": {
         "@types/bun": "^1.2.0",
         "tsshogi": "^2.3.4",

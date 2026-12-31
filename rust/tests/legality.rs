@@ -4,7 +4,7 @@
 //! 各局面で合法手の集合 (数と FNV-1a) と、壊れた USI の扱いと、指し進めた盤を比べる。
 //! 後半は打ち歩詰めや玉 2 枚などを狙い撃ちにした試験で、見込みを直接書いてある。
 
-use tsshogi_detect_scan::board::*;
+use shogi_formation::board::*;
 
 const FIXTURE: &str = include_str!("fixtures/legality.txt");
 

@@ -23,9 +23,9 @@ use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::process::ExitCode;
 
-use tsshogi_detect_scan::board::{BLACK, WHITE};
-use tsshogi_detect_scan::scan::MOVE_BYTES;
-use tsshogi_detect_scan::v2::{
+use shogi_formation::board::{BLACK, WHITE};
+use shogi_formation::scan::MOVE_BYTES;
+use shogi_formation::v2::{
     CatalogIR, CatalogKind, CatalogScan, Code, Diagnostic, EntryIR, GameScan, LinkedEngine,
     ParsedCatalog, ScanOptions, V1Options, compile_v2_catalog, format_v2_catalog_with_comments,
     parse_v1_to_ir, parse_v2_catalog, validate_linked,

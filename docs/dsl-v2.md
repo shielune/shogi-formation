@@ -1,14 +1,14 @@
-# `tsshogi-detect` DSL v2 Specification
+# `shogi-formation` DSL v2 Specification
 
 **Status:** Finalized Design Specification (Ready for Implementation)  
-**Scope:** `tsshogi-detect` (Rust core, WASM, TS, Python bindings, `.txt` catalogs), `mito-definitions` (D1/Prisma, visual editor, API, R2 snapshots), `mito-context` (Python consumers & `progress.py`)  
+**Scope:** `shogi-formation` (Rust core, WASM, TS, Python bindings, `.txt` catalogs), `mito-definitions` (D1/Prisma, visual editor, API, R2 snapshots), `mito-context` (Python consumers & `progress.py`)  
 **Schema Version:** `2` (`dsl_version: 2`, `ir_schema_version: 2`)
 
 ---
 
 ## 1. Executive Summary & Arbitration Decisions
 
-Following the 3-way DSL cross-review (Neon + Opus + Astra) and direct codebase inspection of `tsshogi-detect`, `mito-definitions`, and `mito-context`, all agreed items are locked in and the 5 divergent design points are arbitrated decisively below.
+Following the 3-way DSL cross-review (Neon + Opus + Astra) and direct codebase inspection of `shogi-formation`, `mito-definitions`, and `mito-context`, all agreed items are locked in and the 5 divergent design points are arbitrated decisively below.
 
 ### 1.1 Arbitration Matrix
 
@@ -27,7 +27,7 @@ Following the 3-way DSL cross-review (Neon + Opus + Astra) and direct codebase i
 These bugs must be patched on v1 immediately before v2 rollout (all fixes are backwards-compatible bug fixes):
 
 1. **`unmoved:` / history bypass in `scan.ts` & `rust/src/defs.rs`**
-   - **Bug:** In `tsshogi-detect/src/scan.ts` (`emitAt` → `detectDefinitions`) and `tsshogi-detect/rust/src/defs.rs` (`Def::in_p1`), definitions with history requirements (`unmoved:`, `visited:`, `igyoku:`) but no `ply`/`no_drop`/`finish`/`bishop_exchange` constraints are evaluated in Pass 1 using `Approx` (`positionOnlyHistory`) instead of real `MoveHistory`, allowing false matches after a piece moves away and returns.
+   - **Bug:** In `shogi-formation/src/scan.ts` (`emitAt` → `detectDefinitions`) and `shogi-formation/rust/src/defs.rs` (`Def::in_p1`), definitions with history requirements (`unmoved:`, `visited:`, `igyoku:`) but no `ply`/`no_drop`/`finish`/`bishop_exchange` constraints are evaluated in Pass 1 using `Approx` (`positionOnlyHistory`) instead of real `MoveHistory`, allowing false matches after a piece moves away and returns.
    - **Fix:** Add `!hasHistoryRequirement(definition)` in `detectDefinitions` (`src/match.ts`) and `!self.has_history()` in `Def::in_p1()` (`rust/src/defs.rs`). Add regression tests proving a piece that moves off its square and moves back does NOT match `unmoved:`.
 
 2. **Python import crash in `mito-definitions/src/shogi/formations/json.ts`**
@@ -374,9 +374,9 @@ ply: max 16
 
 ## 4. Canonical IR Schema v2 (`schema_version: 2`)
 
-The Canonical IR is a single versioned JSON document produced by the Rust compiler (`tsshogi-detect-core`) and consumed identically by:
+The Canonical IR is a single versioned JSON document produced by the Rust compiler (`shogi-formation-core`) and consumed identically by:
 - Rust core scanner (native & WASM)
-- TypeScript SDK (`tsshogi-detect`) & visual editor (`mito-definitions`)
+- TypeScript SDK (`shogi-formation`) & visual editor (`mito-definitions`)
 - Python bindings (`mito-context`)
 - R2 snapshots (`definitions.latest.json`)
 
@@ -591,11 +591,11 @@ Every parse/compile step (CLI, Rust core, TS SDK, `mito-definitions` save API, C
 | `W003` | **Redundant `variant:`** | Only 1 explicit `--- variant:` block is written (can be simplified to implicit single variant). |
 | `W004` | **Grid cell shadowed by region** | A `where:` region is trivially implied by an exact piece placed on a square inside that region in the same variant. |
 | `W005` | **Empty definition** | A non-group formation has zero constraints across board, regions, hands, history, finish, and prerequisites (would match ply 1 of every game). |
-| `W006` | **Zero corpus hits (CI/audit check)** | Optional corpus-level validator pass (`tsshogi-detect validate --corpus`): flags any non-group formation with 0 hits across the reference game corpus. |
+| `W006` | **Zero corpus hits (CI/audit check)** | Optional corpus-level validator pass (`shogi-formation validate --corpus`): flags any non-group formation with 0 hits across the reference game corpus. |
 
 ---
 
-## 6. Single Rust Core Engine (`tsshogi-detect-core`) & Runtime Semantics
+## 6. Single Rust Core Engine (`shogi-formation-core`) & Runtime Semantics
 
 ### 6.1 Crate & Binding Architecture
 
@@ -603,7 +603,7 @@ Eliminate 3-runtime drift (`TS` vs `Rust/WASM` vs `Python`) and `tsOnlyConstrain
 
 ```
                    ┌───────────────────────────────────────────┐
-                   │         tsshogi-detect-core (Rust)        │
+                   │         shogi-formation-core (Rust)       │
                    │  • v2 Parser & Canonical Formatter        │
                    │  • v1 Read-Only Parser → v2 IR Adapter    │
                    │  • Semantic Validator (E001..E016, W001+) │
@@ -620,7 +620,7 @@ Eliminate 3-runtime drift (`TS` vs `Rust/WASM` vs `Python`) and `tsOnlyConstrain
                  └───────────────────┘         └───────────────────┘
 ```
 
-- **Zero hand-written TS or Python matchers:** TS (`tsshogi-detect`) becomes a thin typed facade over WASM (loading Canonical IR v2 JSON or v2 DSL text directly; binary encoding `encode.ts` is replaced by direct IR/binary-blob compilation inside Rust!). Python (`mito-context`) imports the compiled `tsshogi_detect` PyO3 wheel (with zero `tsOnlyConstraint` skipping!).
+- **Zero hand-written TS or Python matchers:** TS (`shogi-formation`) becomes a thin typed facade over WASM (loading Canonical IR v2 JSON or v2 DSL text directly; binary encoding `encode.ts` is replaced by direct IR/binary-blob compilation inside Rust!). Python (`mito-context`) imports the compiled `shogi_formation` PyO3 wheel (with zero `tsOnlyConstraint` skipping!).
 - **Multi-catalog linking:** The scanner always loads **both** `castles` and `strategies` catalogs together into a single `LinkedEngine`, enabling cross-catalog `requires: castle:美濃囲い` / `requires: strategy:角換わり` with a single pass over the game's moves!
 
 ### 6.2 History State Extensions in Rust Core
@@ -780,7 +780,7 @@ model FormationDefinitionRevision {
 
 1. **Draft state becomes typed `EntryIR`** (`use-definition-draft.ts`):
    - All visual interactions (`DefinitionBoard`, `PiecePalette`, `ConditionKeys`, `DefinitionFinish`, `DefinitionExtras`, `HandRack`) mutate immutable `EntryIR` directly via pure reducers (undo/redo stack holds `EntryIR` snapshots!).
-   - **Delete** `tsshogi-detect/src/grid-text.ts` (149 lines), `header-text.ts` (171 lines), and `header-requirement.ts` (195 lines) once v2 editor lands.
+   - **Delete** `shogi-formation/src/grid-text.ts` (149 lines), `header-text.ts` (171 lines), and `header-requirement.ts` (195 lines) once v2 editor lands.
    - `board-change.ts` compares two `EntryIR` objects directly (across variants & cells!) instead of regex-extracting text grids.
 2. **New visual editor controls for v2 features:**
    - **Variant tab bar** above `DefinitionBoard` (`案1 | 案2 | +` — hidden/minimal when single anonymous variant).
@@ -799,7 +799,7 @@ model FormationDefinitionRevision {
 
 ### 7.3 Automated v1 → v2 Catalog Migration Rules
 
-Provide a deterministic CLI tool `tsshogi-detect migrate-v1-to-v2`:
+Provide a deterministic CLI tool `shogi-formation migrate-v1-to-v2`:
 
 | v1 Construct | Automated v2 Translation | Manual Review Flag |
 |---|---|---|
@@ -830,8 +830,8 @@ Provide a deterministic CLI tool `tsshogi-detect migrate-v1-to-v2`:
 | Phase | Scope & Deliverables | Exit Gate |
 |---|---|---|
 | **Phase 0** *(Immediate)* | Fix `unmoved:` history bypass (`scan.ts`, `rust/src/defs.rs`), fix `json.ts` `isTsOnly` crash, repair broken/dead v1 definitions (`陽動振り飛車`, `戸辺流4→3戦法`, `石田流本組み`, `角換わり右玉`, `新型雁木`, 23 tautological `visited:`). | All unit + fuzz + WASM-vs-TS parity tests green; Python import test green. |
-| **Phase 1** *(Rust Core v2)* | Build `tsshogi-detect-core` v2: v2 parser, `formatV2` canonicalizer, `parseV1ToIR` read-only adapter, semantic validator (`E001..E016`, `W001..W005`), Canonical IR v2 JSON serde. | Round-trip property tests (`parse(format(ir)) == ir`), 100% validator error/warning test coverage. |
+| **Phase 1** *(Rust Core v2)* | Build `shogi-formation-core` v2: v2 parser, `formatV2` canonicalizer, `parseV1ToIR` read-only adapter, semantic validator (`E001..E016`, `W001..W005`), Canonical IR v2 JSON serde. | Round-trip property tests (`parse(format(ir)) == ir`), 100% validator error/warning test coverage. |
 | **Phase 2** *(Engine & Bindings)* | Implement v2 Rust scanner: multi-catalog `LinkedEngine`, live topological `requires`/`excludes` gating, `PieceId` `path:` FSM, witness-aware `no_drop`, scoped `bishop_exchange`, `selectMainTag()`, `inspect_progress()`. Build WASM + PyO3 bindings. | Differential test vs naive reference evaluator on 10,000+ random & real shogi games; benchmark parity/improvement vs v1 Rust scanner. |
 | **Phase 3** *(Catalog Migration)* | Run `migrate-v1-to-v2` on `castles.txt` (113 defs) & `strategies.txt` (244 defs); resolve all flagged manual items (`role:` assignments for `motif`/`transitional`/`fallback`, multi-variant `矢倉`/`陽動振り飛車`, ordered `path:` for `4→3戦法`); run 30,000-game corpus diff audit. | 0 validator errors, 0 `W001` tautologies, reviewed corpus diff report approved. |
 | **Phase 4** *(mito-definitions & D1)* | Add `dslVersion` + `irJson` D1 migration; switch API validation & semantic content hashing to Rust WASM v2; refactor visual editor (`use-definition-draft.ts`, `DefinitionBoard`, `ConditionKeys`, `DefinitionExtras`, `board-change.ts`) to edit `EntryIR`; delete `grid-text.ts`, `header-text.ts`, `header-requirement.ts`; backfill active D1 rows to v2 while leaving historical v1 revisions immutable. | Full vitest + Playwright editor round-trip tests (including viewing/comparing/adopting legacy v1 revisions). |
-| **Phase 5** *(Python `mito-context` & Cleanup)* | Switch `mito-context/scripts/lib/shogi/{castle,strategy,progress}.py` to the `tsshogi_detect` PyO3 wheel; delete `json.ts` `tsOnlyConstraint` workaround and legacy TS matcher duplicates (`match.ts`, `scan.ts`, `encode.ts`). | All `mito-context` pytest suites (`test_castle.py`, `test_strategy.py`, `test_progress.py`) green; single Rust runtime verified across all 3 repos. |
+| **Phase 5** *(Python `mito-context` & Cleanup)* | Switch `mito-context/scripts/lib/shogi/{castle,strategy,progress}.py` to the `shogi_formation` PyO3 wheel; delete `json.ts` `tsOnlyConstraint` workaround and legacy TS matcher duplicates (`match.ts`, `scan.ts`, `encode.ts`). | All `mito-context` pytest suites (`test_castle.py`, `test_strategy.py`, `test_progress.py`) green; single Rust runtime verified across all 3 repos. |

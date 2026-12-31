@@ -1,5 +1,5 @@
 {
-  "name": "tsshogi-detect",
+  "name": "shogi-formation",
   "version": "0.9.0",
   "description": "Castle / formation, technique, and proverb-pattern detection for tsshogi",
   "type": "module",
@@ -19,7 +19,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shielune/tsshogi-detect.git"
+    "url": "git+https://github.com/shielune/shogi-formation.git"
   },
   "license": "MIT",
   "peerDependencies": {

@@ -1,4 +1,4 @@
-# tsshogi-detect
+# shogi-formation
 
 [tsshogi](https://github.com/sunfish-shogi/tsshogi) の拡張パッケージ。局面・棋譜から囲いと戦法を、
 指し手から手筋と格言パターンを検出する。
@@ -8,7 +8,7 @@
 ## 囲いと戦法
 
 ```ts
-import { detectCastles, recordCastles, recordStrategies } from 'tsshogi-detect'
+import { detectCastles, recordCastles, recordStrategies } from 'shogi-formation'
 
 // 局面スナップショットから検出
 const detected = detectCastles(record.position)
@@ -31,7 +31,7 @@ const strategies = recordStrategies(moves)
 手筋は直前の指し手と、その前後の局面から判定する。`KNOWN_TECHNIQUES` には 103 件を収録している。
 
 ```ts
-import { detectTechniquesAtMove, recordTechniques } from 'tsshogi-detect'
+import { detectTechniquesAtMove, recordTechniques } from 'shogi-formation'
 
 const before = position.clone()
 position.doMove(move, { ignoreValidation: true })
@@ -52,7 +52,7 @@ const at = recordTechniques(moves)
 `relation` は `follows` / `pattern` / `state` / `violates` の 4 種。
 
 ```ts
-import { detectProverbsAtMove } from 'tsshogi-detect'
+import { detectProverbsAtMove } from 'shogi-formation'
 
 // 手筋結果を渡すと再検出を省ける
 const proverbs = detectProverbsAtMove(move, before, position, techniques)
@@ -82,7 +82,7 @@ const proverbs = detectProverbsAtMove(move, before, position, techniques)
 - `src/strategies.gen.ts` — 戦法定義 244 件（生成物、手で編集しない）
 - `src/technique.ts` — 手筋 103 件と、その判定。`detectTechniquesAtMove` / `recordTechniques`
 - `src/proverb.ts` — 格言パターン 13 件と、その判定。`detectProverbsAtMove` / `recordProverbs`
-- `src/wasm/` — WASM の走査器の入口（`tsshogi-detect/wasm`）。定義と棋譜の符号化と、`scanner.gen.ts`（生成物）
+- `src/wasm/` — WASM の走査器の入口（`shogi-formation/wasm`）。定義と棋譜の符号化と、`scanner.gen.ts`（生成物）
 
 定義は位置ベースのパターンに加えて、成立手数（`plyEq` / `plyMin` / `plyMax`）、
 打って揃えた形の排除（`noDrop`）、角交換の有無と仕掛けた側（`bishopExchange`）、
@@ -125,12 +125,12 @@ const proverbs = detectProverbsAtMove(move, before, position, techniques)
 
 ## WASM の走査器
 
-何万局もまとめて走査するときは `tsshogi-detect/wasm` を使う。`recordDefinitions` /
+何万局もまとめて走査するときは `shogi-formation/wasm` を使う。`recordDefinitions` /
 `recordDefinitionsWithDropped` と同じ結果を、Rust で書いた走査器（`rust/`）で返す。
 返る `definition` は `compile` に渡したオブジェクトそのもの。
 
 ```ts
-import { loadScanner, UnsupportedDefinitionError } from 'tsshogi-detect/wasm'
+import { loadScanner, UnsupportedDefinitionError } from 'shogi-formation/wasm'
 
 const scanner = await loadScanner()
 const compiled = scanner.compile(KNOWN_STRATEGIES) // 扱えない定義なら UnsupportedDefinitionError

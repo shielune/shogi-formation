@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "tsshogi-detect-scan"
+name = "shogi-formation"
 version = "0.1.0"

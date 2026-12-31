@@ -1,5 +1,5 @@
 /**
- * TS 版の走査 (recordDefinitions) と WASM の走査器 (tsshogi-detect/wasm) の 1 局あたりの時間を比べる。
+ * TS 版の走査 (recordDefinitions) と WASM の走査器 (shogi-formation/wasm) の 1 局あたりの時間を比べる。
  * 棋譜は test/random-games.ts で乱数に指し進めたもの (種は固定)。先に bun run build:wasm が要る。
  *
  *   bun run scripts/bench-wasm.ts            # 既定は 400 局で比べ、WASM だけ 20000 局回す
