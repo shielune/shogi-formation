@@ -723,6 +723,137 @@ mod repaired {
         assert_eq!(played.ply("角換わり", WHITE), None);
     }
 
+    /// 仕掛けた側だけでなく、取り返した側も角換わり
+    #[test]
+    fn kakugawari_covers_both_sides_of_the_exchange() {
+        let white_starts = play("7g7f 8c8d 2g2f 8d8e 8h7g 3c3d 7i8h 2b7g+ 8h7g");
+        assert_eq!(white_starts.ply("角換わり", WHITE), Some(8));
+        assert_eq!(white_starts.ply("角換わり", BLACK), Some(9));
+        let black_starts = play("2g2f 3c3d 7g7f 8c8d 2f2e 4a3b 6i7h 2b3c 8h3c+ 3b3c");
+        assert_eq!(black_starts.ply("角換わり", BLACK), Some(9));
+        assert_eq!(black_starts.ply("角換わり", WHITE), Some(10));
+        for played in [white_starts, black_starts] {
+            for side in [BLACK, WHITE] {
+                assert_eq!(played.strategy(side), Some("角換わり"));
+            }
+        }
+    }
+
+    /// 飛車先を突いていない側は、まだ振るかもしれない。突いてから、自分の次の手で成立する
+    #[test]
+    fn kakugawari_defender_waits_for_both_rook_pawns() {
+        let opening = "7g7f 3c3d 2g2f 2b8h+ 7i8h 3a2b 3i4h";
+        let swung = play(&format!("{opening} 2b3c 5i6h 8b2b"));
+        assert_eq!(swung.ply("角換わり", BLACK), None);
+        assert_eq!(swung.strategy(WHITE), Some("ダイレクト向かい飛車"));
+        let pushed = play(&format!("{opening} 8c8d 5i6h"));
+        assert_eq!(pushed.ply("角換わり", BLACK), Some(9));
+    }
+
+    /// 振ってから 82 へ戻した飛車を、初めから居飛車だったことにしない
+    #[test]
+    fn kakugawari_defender_ignores_a_ranging_rook_that_came_back() {
+        let played = play(
+            "2g2f 3c3d 2f2e 2b3c 7g7f 3c8h+ 7i8h 3a3b B*2b 3b3c 2b1a+ 8b3b 1a2a 3b8b \
+             2a4c 4a4b 4c6e B*4c 6e6f 8c8d",
+        );
+        assert_eq!(played.ply("三間飛車", WHITE), Some(12));
+        assert_eq!(played.ply("角換わり", BLACK), None);
+    }
+
+    #[test]
+    fn kakugawari_ignores_the_exchange_in_yokofudori() {
+        let played = play(
+            "2g2f 3c3d 7g7f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d 8e8f 8g8f 8b8f 2d3d \
+             2b8h+ 7i8h 8f7f",
+        );
+        assert_eq!(played.ply("横歩取り", BLACK), Some(15));
+        for side in [BLACK, WHITE] {
+            assert_eq!(played.ply("角換わり", side), None);
+        }
+    }
+
+    const AIGAKARI: &str = "2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 3i3h 7a7b";
+
+    /// 相手の手で形が揃うと 6 手目までの形では拾えない。5八玉か 3六歩で成立する
+    #[test]
+    fn aigakari_fires_after_the_sixth_move() {
+        for (rest, ply) in [
+            ("", None),
+            ("5i5h", Some(9)),
+            ("9g9f 1c1d 3g3f", Some(11)),
+            ("2e2d 2c2d 2h2d P*2c 2d2f 6c6d 3g3f", Some(15)),
+        ] {
+            let played = play(&format!("{AIGAKARI} {rest}"));
+            assert_eq!(played.ply("相掛かり", BLACK), ply, "{rest}");
+            assert_eq!(played.strategy(BLACK), ply.map(|_| "相掛かり"), "{rest}");
+        }
+    }
+
+    #[test]
+    fn aigakari_closes_at_ply_twenty() {
+        let shuffle = "1g1f 1c1d 9g9f 9c9d 4i4h 6a6b 4h4i 6b6a";
+        let on_time = play(&format!("{AIGAKARI} {shuffle} 9f9e 1d1e 5i5h"));
+        assert_eq!(on_time.ply("相掛かり", BLACK), Some(19));
+        let late = play(&format!("{AIGAKARI} {shuffle} 9f9e 1d1e 4i4h 6a6b 5i5h"));
+        assert_eq!(late.ply("相掛かり", BLACK), None);
+    }
+
+    /// 角道が両方とも開いた形は横歩取りと空中戦法のもの
+    #[test]
+    fn aigakari_stays_out_of_yokofudori_and_kuchusen() {
+        let played = play(
+            "7g7f 8c8d 2g2f 3c3d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d 8e8f 8g8f 8b8f 2d3d \
+             2b3c 5i5h",
+        );
+        for side in [BLACK, WHITE] {
+            assert_eq!(played.ply("相掛かり", side), None);
+        }
+        assert_eq!(played.ply("横歩取り", BLACK), Some(15));
+        assert_eq!(played.strategy(WHITE), Some("△3三角型空中戦法"));
+    }
+
+    #[test]
+    fn aigakari_stays_out_of_yagura_and_gangi() {
+        for (usis, name) in [
+            (
+                "7g7f 8c8d 7i6h 3c3d 6h7g 7a6b 5g5f 7c7d 6i7h 5c5d 4i5h 4a3b 5i6i",
+                "矢倉",
+            ),
+            (
+                "7g7f 8c8d 7i6h 8d8e 8h7g 3c3d 6g6f 7a6b 6h6g 7c7d 6i7h 4a3b 4i5h",
+                "雁木戦法",
+            ),
+        ] {
+            let played = play(&format!("{usis} 1c1d 2g2f 9c9d 2f2e 9d9e 3g3f"));
+            assert_eq!(played.ply("相掛かり", BLACK), None, "{name}");
+            assert_eq!(played.strategy(BLACK), Some(name));
+        }
+    }
+
+    /// 相掛かりの出だしから移った先の、より詳しい戦型が代表の札になる
+    #[test]
+    fn openings_reached_through_aigakari_supersede_it() {
+        for (rest, aigakari, name, ply) in [
+            (
+                "5i5h 9c9d 9g9f 7c7d 2e2d 2c2d 2h2d 3c3d 7g7f 7b7c 1g1f 8e8f 8g8f 8b8f 2d3d",
+                9,
+                "横歩取り",
+                23,
+            ),
+            (
+                "9g9f 9c9d 3g3f 8e8f 8g8f 8b8f 3h3g 8f8e P*8g 3c3d 3g4f",
+                11,
+                "新村田システム",
+                19,
+            ),
+        ] {
+            let played = play(&format!("{AIGAKARI} {rest}"));
+            assert_eq!(played.ply("相掛かり", BLACK), Some(aigakari), "{name}");
+            assert_eq!(played.main(CatalogKind::Strategy, BLACK), Some((name, ply)));
+        }
+    }
+
     #[test]
     fn migigyoku_without_a_bishop_exchange_is_not_kakugawari() {
         let played = play(
