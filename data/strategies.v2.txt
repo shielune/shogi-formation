@@ -322,6 +322,20 @@ finish: 69 > 78, 26 > 25
 . . G . . . . R .
 . . . . . . . . .
 
+--- variant: 7手目（先手合意）
+ply: 7
+bishop_exchange: never
+where: B in board
+. . . . . . . . .
+. r . . . . g . .
+. . . . . . . . .
+. . . . . . . ?1:P .
+. p . . . . . ?1:P .
+. . . . . . . . .
+. . . . . . . . .
+. . G . . . . R .
+. . . . . . . . .
+
 --- variant: 中住まい、自分の角道が閉じた形
 ply: max 20
 where: R in file 2
@@ -486,8 +500,10 @@ ply: max 21
 === name: 横歩取り
 belongs_to: 居飛車
 refines: 相掛かり
-finish: 24 > 34 x P
+note: 受け側は自分の次の手で成立するので、その手で動く角と、飛車で取り返せる 34 の歩は盤面で見ない
 
+--- variant: 仕掛け側
+finish: 24 > 34 x P
 . . . . . . s . .
 . . . . . . g b .
 . . . . . . . . .
@@ -498,9 +514,23 @@ finish: 24 > 34 x P
 . B G . . . . . .
 . . S . . . . . .
 
+--- variant: 受け側
+ply: max 40
+path: r 86 -> 76
+path: p 34
+. . . . . . s . .
+. . . . . . g . .
+. . . . . . . . .
+. . . . . . ?1:R ?1:R .
+. . [!P] . . . [!p] . .
+. . r . . . . . .
+. . . . . . . . .
+. . G . . . . . .
+. . S . . . . . .
+
 === name: 相横歩取り
 belongs_to: 横歩取り
-refines: 横歩取り
+refines: 横歩取り, △4五角戦法
 requires: opponent.横歩取り
 finish: 24 > 34 x P
 
@@ -565,6 +595,7 @@ where: R in files 1..4
 
 === name: △3三角型空中戦法
 belongs_to: その他
+refines: 横歩取り
 finish: 88 > 77
 
 . . . . . . . . .
@@ -596,6 +627,7 @@ ply: 20
 
 === name: △3三桂戦法
 belongs_to: その他
+refines: 横歩取り
 
 . . . . . . . . .
 . . . . . . g b .
@@ -1645,6 +1677,7 @@ belongs_to: その他
 
 === name: △4五角戦法
 belongs_to: その他
+refines: 横歩取り
 
 . . . . . . . . .
 . . . . . . g s .
