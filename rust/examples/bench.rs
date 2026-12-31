@@ -20,10 +20,8 @@
 use std::io::Read;
 use std::time::{Duration, Instant};
 
-use tsshogi_detect_scan::defs::decode;
-use tsshogi_detect_scan::scan::{
-    MOVE_BYTES, MOVER_ONLY, REQUIRE_PARENT, SUPPRESS_GAME_END, Scanner,
-};
+use shogi_formation::defs::decode;
+use shogi_formation::scan::{MOVE_BYTES, MOVER_ONLY, REQUIRE_PARENT, SUPPRESS_GAME_END, Scanner};
 
 /// 1 回の scan に渡す局数 (src/wasm/scanner.ts の CHUNK_GAMES と同じ)
 const CHUNK: usize = 2000;

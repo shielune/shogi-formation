@@ -3,6 +3,18 @@
 版ごとの変わりどころ。定義の増減と中身の変更は
 `bun run scripts/diff-definitions.ts <前の版>` の出力から書き起こしている。
 
+## 未リリース
+
+### 使う側が知っておくこと
+
+- パッケージ名を `tsshogi-detect` から `shogi-formation` へ変えた (リポジトリは
+  `shielune/shogi-formation`)。これより前の版の記述にある名前は当時のまま残す。
+- npm の import は `shogi-formation`、`shogi-formation/wasm`、`shogi-formation/v2`。
+- Python の import は `shogi_formation`、ライブラリを指す環境変数は `SHOGI_FORMATION_LIB`。
+  旧名の環境変数は読まない。
+- Rust の crate は `shogi-formation`。成果物は `libshogi_formation.{a,dylib,so}` と
+  `shogi_formation.wasm`。
+
 ## 0.9.0 (2026-10-02)
 
 ### 足したもの

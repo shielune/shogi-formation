@@ -1,5 +1,5 @@
 /**
- * `tsshogi-detect/v2` — 定義 DSL v2 (docs/dsl-v2.md) の型付きの入口。
+ * `shogi-formation/v2` — 定義 DSL v2 (docs/dsl-v2.md) の型付きの入口。
  *
  * ```ts
  * const { ir, diagnostics } = await parseAndValidateV2Catalog(text)

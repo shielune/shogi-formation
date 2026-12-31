@@ -3,17 +3,17 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tsshogi-detect"
+name = "shogi-formation"
 version = "0.9.0"
-description = "Shogi castle and strategy detection (DSL v2), backed by the tsshogi-detect Rust core"
+description = "Shogi castle and strategy detection (DSL v2), backed by the shogi-formation Rust core"
 requires-python = ">=3.12"
 dependencies = []
 
 [tool.setuptools]
-packages = ["tsshogi_detect"]
+packages = ["shogi_formation"]
 
 [tool.setuptools.package-data]
-tsshogi_detect = ["py.typed", "*.dylib", "*.so", "*.dll"]
+shogi_formation = ["py.typed", "*.dylib", "*.so", "*.dll"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

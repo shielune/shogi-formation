@@ -21,8 +21,8 @@ from pathlib import Path
 
 import pytest
 
-import tsshogi_detect as td
-from tsshogi_detect import V2CompileError, V2Engine, V2Error, V2LibraryError, native
+import shogi_formation as td
+from shogi_formation import V2CompileError, V2Engine, V2Error, V2LibraryError, native
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 DATA = PACKAGE_ROOT.parent / "data"
@@ -104,7 +104,7 @@ def test_the_environment_variable_wins(monkeypatch, tmp_path):
     monkeypatch.setenv(native.LIBRARY_ENV, str(copied))
     assert td.find_library() == copied.resolve()
     code = (
-        "import tsshogi_detect as t; from tsshogi_detect import native; "
+        "import shogi_formation as t; from shogi_formation import native; "
         "t.parse_and_validate_v2_catalog(''); print(native._library()._name)"
     )
     env = {**os.environ, "PYTHONPATH": str(PACKAGE_ROOT), "PYTHONDONTWRITEBYTECODE": "1"}

@@ -1,4 +1,4 @@
-// WASM の走査器 (tsshogi-detect/wasm の recordMany) を実際の棋譜で測る。bun でも node でも動く。
+// WASM の走査器 (shogi-formation/wasm の recordMany) を実際の棋譜で測る。bun でも node でも動く。
 //
 //   bun scripts/bench-wasm-kifu.ts [--threads 6] [--every 125] [--sample 20000]
 //       [--rust-dump 標本.i32] [--skip-original] <棋譜.usi.gz>...

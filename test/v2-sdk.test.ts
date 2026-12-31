@@ -1,4 +1,4 @@
-// `tsshogi-detect/v2` の入口: 読み書きの往復、v1 の変換、走査器の持ち方とまとめ走査。
+// `shogi-formation/v2` の入口: 読み書きの往復、v1 の変換、走査器の持ち方とまとめ走査。
 // 定義の意味は v2-conformance.test.ts が見る。
 
 import { beforeAll, describe, expect, test } from 'bun:test'

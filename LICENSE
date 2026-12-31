@@ -2,7 +2,7 @@ MIT License
 
 Copyright (c) 2023 Kubo, Ryosuke (original TypeScript implementation: https://github.com/sunfish-shogi/tsshogi)
 Copyright (c) 2026 Dart port contributors (https://github.com/shielune/tsshogi-dart)
-Copyright (c) 2026 tsshogi-detect contributors
+Copyright (c) 2026 shogi-formation contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

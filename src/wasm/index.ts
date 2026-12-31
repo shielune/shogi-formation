@@ -1,5 +1,5 @@
 /**
- * `tsshogi-detect/wasm` — recordDefinitions / recordDefinitionsWithDropped と同じ結果を
+ * `shogi-formation/wasm` — recordDefinitions / recordDefinitionsWithDropped と同じ結果を
  * WASM の走査器で返す入口。
  *
  * ```ts

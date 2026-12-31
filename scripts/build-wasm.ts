@@ -13,7 +13,7 @@ import { join } from 'node:path'
 const root = join(import.meta.dir, '..')
 const crate = join(root, 'rust')
 const target = 'wasm32-unknown-unknown'
-const artifact = join(crate, 'target', target, 'release', 'tsshogi_detect_scan.wasm')
+const artifact = join(crate, 'target', target, 'release', 'shogi_formation.wasm')
 const output = join(root, 'src', 'wasm', 'scanner.gen.ts')
 
 function cargo(): string {

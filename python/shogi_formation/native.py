@@ -38,7 +38,7 @@ from .types import (
     Side,
 )
 
-LIBRARY_ENV = "TSSHOGI_DETECT_LIB"
+LIBRARY_ENV = "SHOGI_FORMATION_LIB"
 MOVE_BYTES = 5
 # Games per native call, so that one output JSON does not grow without bound.
 CHUNK_GAMES = 1000
@@ -74,14 +74,14 @@ class V2CompileError(V2Error):
 
 def _library_names() -> tuple[str, ...]:
     if sys.platform == "darwin":
-        return ("libtsshogi_detect_scan.dylib",)
+        return ("libshogi_formation.dylib",)
     if sys.platform == "win32":
-        return ("tsshogi_detect_scan.dll",)
-    return ("libtsshogi_detect_scan.so",)
+        return ("shogi_formation.dll",)
+    return ("libshogi_formation.so",)
 
 
 def find_library() -> Path:
-    """``TSSHOGI_DETECT_LIB``, then the package directory, then the cargo build."""
+    """``SHOGI_FORMATION_LIB``, then the package directory, then the cargo build."""
     override = os.environ.get(LIBRARY_ENV)
     if override:
         path = Path(override).expanduser().resolve()
